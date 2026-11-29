@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STÆRÐFRÆÐI 6. bekkur – Tugabrot, æfing 2</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #fff; --ink: #222; --muted: #666; --line: #e2ddd2;
+    --good: #2e9e5b; --good-bg: #e3f6ea; --bad: #d64545; --bad-bg: #fde8e8;
+    --pick: #2f6fd6; --pick-bg: #e6efff; --note: #fff6d6; --note-line: #f0d77a;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 19px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 80px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 860px; margin: 0 auto; padding: 10px 16px 8px; }
+  .score { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .bar { flex: 1; height: 14px; background: #e6e1d6; border-radius: 7px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+  .stars { display: inline-flex; align-items: center; gap: 4px; color: #c98a00; white-space: nowrap; }
+  .stars svg { width: 22px; height: 22px; fill: #f5b301; }
+  nav.secs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; }
+  nav.secs a { flex: none; font-size: 14px; padding: 5px 10px; border-radius: 999px; background: #fff;
+               border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  nav.secs a.done { background: var(--good-bg); border-color: var(--good); }
+  h1 { font-size: 30px; margin: 22px 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 8px; }
+  .how { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 14px 0; }
+  .how b { color: var(--pick); }
+  section.sec { margin-top: 34px; scroll-margin-top: 110px; }
+  .sec-head { display: flex; align-items: center; gap: 12px; color: #fff; border-radius: 14px 14px 0 0;
+              padding: 12px 16px; }
+  .sec-head h2 { margin: 0; font-size: 24px; }
+  .sec-head .pg { margin-left: auto; font-size: 15px; opacity: .9; }
+  .sec-head .pg a { color: #fff; }
+  .mundu { background: var(--note); border: 2px solid var(--note-line); border-top: 0; border-radius: 0 0 14px 14px;
+           padding: 10px 16px 12px; }
+  .mundu h3 { margin: 0 0 4px; font-size: 18px; }
+  .mundu ul { margin: 0; padding-left: 22px; }
+  .mundu li { margin: 3px 0; }
+  .task { background: var(--card); border-radius: 14px; margin: 16px 0; padding: 14px 16px 16px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.08); border-left: 6px solid #ccc; }
+  .task.ok { border-left-color: var(--good); }
+  .task.meh { border-left-color: #e0a800; }
+  .t-head { display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+  .t-head .hint { margin-left: auto; }
+  .q { font-size: 21px; font-weight: 600; margin: 2px 0 12px; }
+  .opts { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .opts.two { grid-template-columns: 1fr 1fr; } }
+  button.opt, button.chip, button.slot, .bin, button.side {
+    font: inherit; color: inherit; background: #fff; border: 2px solid #cfc8b8; border-radius: 12px;
+    padding: 12px 14px; min-height: 52px; text-align: left; cursor: pointer; touch-action: manipulation; }
+  button.opt:active, button.chip:active { transform: scale(.98); }
+  .tf { display: flex; gap: 12px; }
+  .tf button { flex: 1; text-align: center; font-weight: 700; font-size: 22px; }
+  .picked { border-color: var(--pick) !important; background: var(--pick-bg) !important; box-shadow: 0 0 0 3px #b9d0fb; }
+  .good { border-color: var(--good) !important; background: var(--good-bg) !important; }
+  .bad { border-color: var(--bad) !important; background: var(--bad-bg) !important; animation: shake .35s; }
+  .gone { opacity: .35; pointer-events: none; }
+  @keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px #ffd54a; } }
+  .pulse { animation: pulse .6s 3; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .bank button.chip { min-height: 46px; padding: 8px 14px; border-radius: 999px; }
+  .figure { text-align: center; }
+  svg.dia { width: 100%; max-width: 560px; height: auto; background: #fff; border-radius: 10px; }
+  svg.dia .bub { fill: #fff; stroke: #333; cursor: pointer; }
+  svg.dia text { font-weight: 800; fill: #222; pointer-events: none; font-family: inherit; }
+  svg.dia .ld { stroke: #333; }
+  svg.dia .dot { fill: #333; }
+  svg.dia .mk.on .bub { fill: #cfe0ff; stroke: var(--pick); }
+  svg.dia .mk.ok .bub { fill: #7fd39b; stroke: var(--good); }
+  svg.dia .mk.no .bub { fill: #f6a5a5; stroke: var(--bad); }
+  .slots { display: grid; gap: 8px; margin-top: 10px; }
+  @media (min-width: 640px) { .slots { grid-template-columns: 1fr 1fr; } }
+  button.slot { display: flex; gap: 10px; align-items: center; padding: 8px 12px; }
+  button.slot .n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #333;
+                   display: grid; place-items: center; font-weight: 800; }
+  button.slot .w { color: var(--muted); }
+  button.slot.good .w { color: var(--ink); font-weight: 700; }
+  .match { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+  .match .col { display: grid; gap: 10px; align-content: start; }
+  button.side { width: 100%; }
+  .bins { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 6px; }
+  .bin { cursor: pointer; min-height: 110px; background: #faf8f3; border-style: dashed; }
+  .bin h4 { margin: 0 0 6px; font-size: 17px; }
+  .bin .in { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bin .in span { background: var(--good-bg); border: 1px solid var(--good); border-radius: 999px; padding: 2px 10px; font-size: 16px; }
+  ol.seq { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: s; }
+  ol.seq li { counter-increment: s; border: 2px dashed #cfc8b8; border-radius: 12px; padding: 8px 12px; min-height: 46px; color: var(--muted); }
+  ol.seq li::before { content: counter(s) ". "; font-weight: 800; color: var(--ink); }
+  ol.seq li.good { border-style: solid; color: var(--ink); font-weight: 600; }
+  .typ { display: flex; gap: 10px; }
+  .typ input { flex: 1; min-width: 0; font: inherit; font-size: 22px; padding: 10px 14px; border: 2px solid #cfc8b8;
+               border-radius: 12px; background: #fff; color: var(--ink); }
+  .typ input:focus { outline: none; border-color: var(--pick); }
+  .typ button.go { flex: none; text-align: center; font-weight: 700; }
+  .fr { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .fr .stack { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+  .fr .stack i { display: block; width: 84px; height: 3px; background: var(--ink); border-radius: 2px; }
+  .fr input { width: 84px; text-align: center; font: inherit; font-size: 24px; font-weight: 700; padding: 6px;
+              border: 2px solid #cfc8b8; border-radius: 10px; background: #fff; color: var(--ink); }
+  .fr input:focus { outline: none; border-color: var(--pick); }
+  .fr input.wide { width: 120px; }
+  .fr button.go { text-align: center; font-weight: 700; }
+  .q svg.pic { display: block; margin: 10px auto 2px; width: 100%; max-width: 250px; height: auto; }
+  .q svg.pic.wide { max-width: 560px; }
+  .q svg.pic text { font-weight: 800; font-family: inherit; }
+  .clue { margin-top: 10px; font-size: 22px; letter-spacing: .08em; font-family: ui-monospace, Menlo, monospace; }
+  .fb { margin-top: 12px; font-size: 17px; display: none; padding: 10px 12px; border-radius: 10px; }
+  .fb.show { display: block; }
+  .fb.yes { background: var(--good-bg); }
+  .fb.try { background: var(--bad-bg); }
+  .fb a { color: var(--pick); }
+  .end { background: #fff; border-radius: 14px; padding: 18px; margin-top: 30px; text-align: center; }
+  .end .big { font-size: 26px; font-weight: 800; }
+  .end button { font: inherit; font-weight: 700; padding: 12px 18px; margin: 8px; border-radius: 12px; border: 0;
+                background: var(--pick); color: #fff; cursor: pointer; }
+  .end button.alt { background: #888; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<a id="back-to-list" href="../index.html" style="display:inline-block;margin:10px 0 0 12px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #ccc;color:#c8102e;font:600 15px -apple-system,'Helvetica Neue',Arial,sans-serif;text-decoration:none;position:relative;z-index:50">← Öll prófin</a><style>@media print{#back-to-list{display:none!important}}</style>
+<header class="top"><div class="top-in">
+  <div class="score"><span id="prog">0 / 0</span><div class="bar"><i id="barfill"></i></div>
+    <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7-6.3-3.8L5.7 21l1.6-7L2 9.6 9 9z"/></svg><span id="stars">0</span></span></div>
+  <nav class="secs" id="nav"></nav>
+</div></header>
+<div class="wrap">
+  <h1>STÆRÐFRÆÐI 6. bekkur – Tugabrot, æfing 2</h1>
+  <p class="subtitle">Æfing 2 fyrir prófið mánudaginn 30. nóvember · Stika 2a, kafli 3, nemendabók bls. 60–92</p>
+  <div class="how">Lestu fyrst gula <b>Mundu!</b>-kassann í hverjum kafla. Svo pikkarðu á svörin.
+    Á talnalínunum pikkarðu fyrst á <b>töluna</b> og svo á <b>númerið</b> þar sem hún á heima. Tugabrot skrifarðu með <b>kommu</b>, til dæmis 0,45.
+    Þú færð <b>stjörnu</b> fyrir hvert verkefni sem þú klárar án villu.</div>
+  <div id="app"></div>
+  <div class="end" id="end"></div>
+  <footer>Byggt á Stiku 2a, kafla 3 (Menntamálastofnun): lausnum nemendabókar og æfingaheftis og verkefnablöðum 6.27–6.42</footer>
+</div>
+<script>
+const DATA = {"sections": [{"title": "Tugabrot á talnalínu", "pages": "bls. 61–63, 66", "color": "#2f6fd6", "mundu": ["Fyrsti aukastafurinn eftir kommuna er <b>tíundu hlutar<\/b> (0,1), næsti <b>hundraðshlutar<\/b> (0,01) og þriðji <b>þúsundustu hlutar<\/b> (0,001).", "Á talnalínu: teldu strikin frá tölunni vinstra megin. Hvert strik er jafn stórt skref.", "10 hundraðshlutar = 1 tíundi hluti. 0,40 og 0,4 eru sama talan."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "label", "q": "Hvaða tugabrot á heima við hvert númer á talnalínunni?", "slots": ["0,3", "0,7", "0,8"], "extra": ["0,08", "7,0"], "why": "Bilinu frá 0 upp í 1 er skipt í 10 tíundu hluta: 0,1 – 0,2 – 0,3 … Strik 3 er 0,3, strik 7 er 0,7 og strik 8 er 0,8.", "svg": "<svg class=\"dia\" viewBox=\"0 0 560 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"110\" x2=\"520\" y2=\"110\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"40.0\" y1=\"98\" x2=\"40.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"88.0\" y1=\"103\" x2=\"88.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"136.0\" y1=\"103\" x2=\"136.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"184.0\" y1=\"103\" x2=\"184.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"232.0\" y1=\"103\" x2=\"232.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"280.0\" y1=\"98\" x2=\"280.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"328.0\" y1=\"103\" x2=\"328.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"376.0\" y1=\"103\" x2=\"376.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"424.0\" y1=\"103\" x2=\"424.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"472.0\" y1=\"103\" x2=\"472.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"520.0\" y1=\"98\" x2=\"520.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"40.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0<\/text><text x=\"280.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,5<\/text><text x=\"520.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">1<\/text><g class=\"mk\" data-n=\"1\"><line class=\"ld\" x1=\"184.0\" y1=\"100\" x2=\"184.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"184.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"184.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">1<\/text><\/g><g class=\"mk\" data-n=\"2\"><line class=\"ld\" x1=\"376.0\" y1=\"100\" x2=\"376.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"376.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"376.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">2<\/text><\/g><g class=\"mk\" data-n=\"3\"><line class=\"ld\" x1=\"424.0\" y1=\"100\" x2=\"424.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"424.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"424.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">3<\/text><\/g><\/svg>"}, {"t": "label", "q": "Nú er búið að stækka bilið frá 0,6 upp í 0,7. Hvaða tala á heima við hvert númer?", "slots": ["0,61", "0,64", "0,68"], "extra": ["6,4", "0,068"], "why": "Bilinu frá 0,60 upp í 0,70 er skipt í 10 hundraðshluta: 0,61 – 0,62 – 0,63 … Svörin eru 0,61, 0,64 og 0,68.", "svg": "<svg class=\"dia\" viewBox=\"0 0 560 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"110\" x2=\"520\" y2=\"110\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"40.0\" y1=\"98\" x2=\"40.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"88.0\" y1=\"103\" x2=\"88.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"136.0\" y1=\"103\" x2=\"136.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"184.0\" y1=\"103\" x2=\"184.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"232.0\" y1=\"103\" x2=\"232.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"280.0\" y1=\"98\" x2=\"280.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"328.0\" y1=\"103\" x2=\"328.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"376.0\" y1=\"103\" x2=\"376.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"424.0\" y1=\"103\" x2=\"424.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"472.0\" y1=\"103\" x2=\"472.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"520.0\" y1=\"98\" x2=\"520.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"40.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,6<\/text><text x=\"280.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,65<\/text><text x=\"520.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,7<\/text><g class=\"mk\" data-n=\"1\"><line class=\"ld\" x1=\"88.0\" y1=\"100\" x2=\"88.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"88.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"88.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">1<\/text><\/g><g class=\"mk\" data-n=\"2\"><line class=\"ld\" x1=\"232.0\" y1=\"100\" x2=\"232.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"232.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"232.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">2<\/text><\/g><g class=\"mk\" data-n=\"3\"><line class=\"ld\" x1=\"424.0\" y1=\"100\" x2=\"424.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"424.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"424.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">3<\/text><\/g><\/svg>"}, {"t": "label", "q": "Hér er bilið frá 0,03 upp í 0,04 stækkað enn meira. Hvaða tala á heima við hvert númer?", "slots": ["0,033", "0,036", "0,038"], "extra": ["0,36", "0,0036"], "why": "Bilinu frá 0,030 upp í 0,040 er skipt í 10 þúsundustu hluta: 0,031 – 0,032 … Svörin eru 0,033, 0,036 og 0,038.", "svg": "<svg class=\"dia\" viewBox=\"0 0 560 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"110\" x2=\"520\" y2=\"110\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"40.0\" y1=\"98\" x2=\"40.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"88.0\" y1=\"103\" x2=\"88.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"136.0\" y1=\"103\" x2=\"136.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"184.0\" y1=\"103\" x2=\"184.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"232.0\" y1=\"103\" x2=\"232.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"280.0\" y1=\"98\" x2=\"280.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"328.0\" y1=\"103\" x2=\"328.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"376.0\" y1=\"103\" x2=\"376.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"424.0\" y1=\"103\" x2=\"424.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"472.0\" y1=\"103\" x2=\"472.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"520.0\" y1=\"98\" x2=\"520.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"40.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,03<\/text><text x=\"280.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,035<\/text><text x=\"520.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,04<\/text><g class=\"mk\" data-n=\"1\"><line class=\"ld\" x1=\"184.0\" y1=\"100\" x2=\"184.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"184.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"184.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">1<\/text><\/g><g class=\"mk\" data-n=\"2\"><line class=\"ld\" x1=\"328.0\" y1=\"100\" x2=\"328.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"328.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"328.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">2<\/text><\/g><g class=\"mk\" data-n=\"3\"><line class=\"ld\" x1=\"424.0\" y1=\"100\" x2=\"424.0\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"424.0\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"424.0\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">3<\/text><\/g><\/svg>"}, {"t": "num", "q": "Hvaða tala er mitt á milli 0,7 og 0,8?", "a": 0.75, "unit": null, "hint": "Skrifaðu tölurnar með tveimur aukastöfum: 0,70 og 0,80. Hvað er mitt á milli 70 og 80?", "why": "0,70 og 0,80: mitt á milli 70 og 80 er 75, svo svarið er 0,75.", "show": "0,75"}, {"t": "mc", "q": "Hvaða tala er stærri en 0,3 en minni en 0,4?", "opts": ["0,37", "0,29", "0,41", "3,5"], "a": "0,37", "why": "0,37 er 0,30 og 7 hundraðshlutar í viðbót, svo hún er milli 0,30 og 0,40.", "hint": ""}]}, {"title": "Stærra eða minna?", "pages": "bls. 63–65", "color": "#7b4fd6", "mundu": ["Berðu fyrst saman heilu tölurnar, svo tíundu hlutana, svo hundraðshlutana.", "Bættu við núllum svo tölurnar hafi jafn marga aukastafi: 0,4 = 0,40 og 0,15 → 0,40 er stærri.", "Fleiri tölustafir þýða <b>ekki<\/b> stærri tala: 0,09 er minni en 0,1."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "order", "q": "Pikkaðu á tölurnar frá þeirri <b>minnstu<\/b> til þeirrar <b>stærstu<\/b>.", "steps": ["0,06", "0,25", "0,3", "0,7", "1,04", "1,3"], "why": "Fyrst heilu tölurnar (0 eða 1), svo tíundu hlutarnir, svo hundraðshlutarnir. 0,3 = 0,30 er stærri en 0,25."}, {"t": "order", "q": "Pikkaðu á tölurnar frá þeirri <b>minnstu<\/b> til þeirrar <b>stærstu<\/b>.", "steps": ["0,047", "0,074", "0,407", "0,47", "0,7"], "why": "Bættu við núllum svo allar hafi þrjá aukastafi: 0,047 – 0,074 – 0,407 – 0,470 – 0,700."}, {"t": "mc", "q": "Hvor talan er stærri?", "opts": ["0,8", "0,75"], "a": "0,8", "why": "0,8 = 0,80 og 80 hundraðshlutar eru meira en 75 hundraðshlutar. Fleiri tölustafir þýðir ekki stærri tala.", "hint": ""}, {"t": "tf", "q": "0,30 og 0,3 eru jafn stórar.", "a": true, "why": "Rétt. Núll aftast í aukastöfunum breytir engu: 3 tíundu hlutar = 30 hundraðshlutar."}, {"t": "tf", "q": "0,08 er stærri en 0,2.", "a": false, "why": "Rangt. 0,2 = 0,20 og 20 hundraðshlutar eru meira en 8 hundraðshlutar."}, {"t": "mc", "q": "Hvaða tala er <b>stærst<\/b>?", "opts": ["0,199", "0,2", "0,19", "0,029"], "a": "0,2", "why": "Með þremur aukastöfum: 0,199 – 0,200 – 0,190 – 0,029. Stærst er 0,200 = 0,2.", "hint": ""}]}, {"title": "Sætisgildi", "pages": "bls. 67, 70–71", "color": "#c8102e", "mundu": ["Í 342,63 er 3 hundruð, 4 tugir, 2 einingar, 6 tíundu hlutar og 3 hundraðshlutar.", "Sundurliðun: 342,63 = 300 + 40 + 2 + 0,6 + 0,03.", "Aukastafirnir eru lesnir einn í einu: 4,06 = „fjórir komma núll sex“."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "mc", "q": "Hvert er gildi tölustafsins <b>7<\/b> í tölunni 35,72?", "opts": ["7", "0,7", "0,07", "70"], "a": "0,7", "why": "7 er fyrsti tölustafurinn á eftir kommunni, í sæti tíundu hlutanna: 0,7.", "hint": ""}, {"t": "mc", "q": "Hvert er gildi tölustafsins <b>8<\/b> í tölunni 4,038?", "opts": ["8", "0,8", "0,08", "0,008"], "a": "0,008", "why": "8 er þriðji tölustafurinn á eftir kommunni, í sæti þúsundustu hlutanna: 0,008.", "hint": ""}, {"t": "num", "q": "Skrifaðu sem eina tölu: 200 + 70 + 5 + 0,4 + 0,09", "a": 275.49, "unit": null, "hint": "Hundruð, tugir og einingar fyrir framan kommuna, tíundu og hundraðshlutar fyrir aftan.", "why": "200 + 70 + 5 = 275 og 0,4 + 0,09 = 0,49, saman 275,49.", "show": "275,49"}, {"t": "num", "q": "Skrifaðu töluna með tölustöfum: <i>sextíu og þrír komma núll sjö<\/i>", "a": 63.07, "unit": null, "hint": "„Komma núll sjö“: fyrst kemur 0 á eftir kommunni, svo 7.", "why": "Sextíu og þrír = 63, komma núll sjö = ,07.", "show": "63,07"}, {"t": "mc", "q": "Hvernig er 704,36 sundurliðað?", "opts": ["700 + 4 + 0,3 + 0,06", "700 + 40 + 0,3 + 0,06", "700 + 4 + 3 + 0,6", "70 + 4 + 0,3 + 0,06"], "a": "700 + 4 + 0,3 + 0,06", "why": "7 hundruð, 0 tugir, 4 einingar, 3 tíundu hlutar og 6 hundraðshlutar.", "hint": ""}, {"t": "match", "q": "Paraðu saman töluna og hvernig hún er lesin.", "pairs": [["7,05", "sjö komma núll fimm"], ["7,5", "sjö komma fimm"], ["70,5", "sjötíu komma fimm"], ["0,75", "núll komma sjö fimm"]], "why": "Lestu tölustafina á eftir kommunni einn í einu: 7,05 = sjö komma núll fimm."}, {"t": "num", "q": "Hvaða tala vantar? 0,38 + ? = 1", "a": 0.62, "unit": null, "hint": "1 = 1,00. Hvað vantar upp á 38 hundraðshluta til að fá 100 hundraðshluta?", "why": "100 − 38 = 62 hundraðshlutar, svo 0,38 + 0,62 = 1.", "show": "0,62"}]}, {"title": "Grömm og kíló", "pages": "bls. 64–66", "color": "#e07b00", "mundu": ["<b>1 kg = 1000 g<\/b>. Þrír aukastafir í kílóum eru grömmin: 0,620 kg = 620 g.", "100 g = 0,1 kg · 10 g = 0,01 kg · 1 g = 0,001 kg."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "match", "q": "Paraðu saman grömm og kíló sem eru jafn þung.", "pairs": [["500 g", "0,5 kg"], ["50 g", "0,05 kg"], ["5 g", "0,005 kg"], ["5000 g", "5 kg"]], "why": "1 kg = 1000 g. 500 g = 0,500 kg, 50 g = 0,050 kg, 5 g = 0,005 kg."}, {"t": "num", "q": "0,480 kg = ? g", "a": 480.0, "unit": "g", "hint": "1 kg = 1000 g. Margfaldaðu með 1000.", "why": "0,480 · 1000 = 480. Aukastafirnir þrír í kílóum eru grömmin.", "show": "480 g"}, {"t": "num", "q": "65 g = ? kg", "a": 0.065, "unit": "kg", "hint": "Það eru 1000 g í 1 kg. Skrifaðu 65 með þremur aukastöfum.", "why": "65 g = 0,065 kg. Þrír aukastafir: 0,065.", "show": "0,065 kg"}, {"t": "num", "q": "2,75 kg = ? g", "a": 2750.0, "unit": "g", "hint": "1 kg = 1000 g og 0,75 kg = 750 g.", "why": "2 kg = 2000 g og 0,750 kg = 750 g, samtals 2750 g.", "show": "2750 g"}, {"t": "num", "q": "Ýmir kaupir 0,6 kg af eplum og 0,35 kg af bláberjum. Hve mörg kíló eru það samtals?", "a": 0.95, "unit": "kg", "hint": "Skrifaðu 0,6 sem 0,60 og leggðu saman.", "why": "0,60 + 0,35 = 0,95 kg.", "show": "0,95 kg"}]}, {"title": "Talnamynstur", "pages": "bls. 68–69", "color": "#2e9e5b", "mundu": ["Finndu hvað gerist á milli talnanna: bætist eitthvað við, er eitthvað dregið frá eða tvöfaldast talan?", "Skrifaðu tölurnar með jafn mörgum aukastöfum, þá sést mynstrið betur: 0,5 – 0,75 → 0,50 – 0,75."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "num", "q": "Hvaða tala kemur næst? 0,5 – 0,8 – 1,1 – 1,4 – ?", "a": 1.7, "unit": null, "hint": "Hve mikið stækkar talan í hverju skrefi?", "why": "Talan stækkar um 0,3 í hvert skipti: 1,4 + 0,3 = 1,7.", "show": "1,7"}, {"t": "num", "q": "Hvaða tala kemur næst? 0,08 – 0,16 – 0,24 – 0,32 – ?", "a": 0.4, "unit": null, "hint": "Hve mikið stækkar talan í hverju skrefi?", "why": "Talan stækkar um 0,08: 0,32 + 0,08 = 0,40.", "show": "0,40"}, {"t": "num", "q": "Hvaða tala kemur næst? 4,1 – 3,7 – 3,3 – 2,9 – ?", "a": 2.5, "unit": null, "hint": "Hér minnkar talan. Um hve mikið?", "why": "Talan minnkar um 0,4: 2,9 − 0,4 = 2,5.", "show": "2,5"}, {"t": "num", "q": "Hvaða tala kemur næst? 0,35 – 0,7 – 1,4 – 2,8 – ?", "a": 5.6, "unit": null, "hint": "Berðu saman 0,35 og 0,7. Hvað gerist?", "why": "Talan tvöfaldast: 2,8 · 2 = 5,6.", "show": "5,6"}, {"t": "mc", "q": "Hvernig breytist mynstrið 0,3 – 0,45 – 0,6 – 0,75 – 0,9?", "opts": ["Stækkar um 0,15", "Stækkar um 0,3", "Tvöfaldast", "Stækkar um 0,1"], "a": "Stækkar um 0,15", "why": "0,45 − 0,30 = 0,15 og 0,60 − 0,45 = 0,15. Það bætist alltaf 0,15 við.", "hint": ""}]}, {"title": "Sinnum og deilt með 10, 100, 1000", "pages": "bls. 71, 86", "color": "#00838f", "mundu": ["<b>· 10<\/b>: kommunni er ýtt eitt sæti til hægri. <b>· 100<\/b>: tvö sæti. <b>· 1000<\/b>: þrjú sæti.", "<b>: 10<\/b>: kommunni er ýtt eitt sæti til vinstri.", "Ef það vantar tölustafi fylla núll upp í: 2,5 · 1000 = 2500 og 0,9 : 10 = 0,09."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "num", "q": "6,3 · 10 = ?", "a": 63.0, "unit": null, "hint": "Með 10: kommunni er ýtt um eitt sæti til hægri.", "why": "6,3 → 63,0 = 63.", "show": "63"}, {"t": "num", "q": "0,57 · 100 = ?", "a": 57.0, "unit": null, "hint": "Með 100: kommunni er ýtt um tvö sæti til hægri.", "why": "0,57 → 57.", "show": "57"}, {"t": "num", "q": "3,8 · 1000 = ?", "a": 3800.0, "unit": null, "hint": "Með 1000: kommunni er ýtt um þrjú sæti til hægri. Bættu við núllum.", "why": "3,8 → 38 → 380 → 3800.", "show": "3800"}, {"t": "num", "q": "72 : 10 = ?", "a": 7.2, "unit": null, "hint": "Deilt með 10: kommunni er ýtt um eitt sæti til vinstri. 72 = 72,0.", "why": "72,0 → 7,2.", "show": "7,2"}, {"t": "num", "q": "0,6 : 10 = ?", "a": 0.06, "unit": null, "hint": "Kommunni er ýtt um eitt sæti til vinstri, og þá þarf núll fyrir framan 6.", "why": "0,6 → 0,06. Sex tíundu hlutar verða sex hundraðshlutar.", "show": "0,06"}, {"t": "mc", "q": "0,045 varð að 4,5. Með hverju var margfaldað?", "opts": ["10", "100", "1000", "45"], "a": "100", "why": "Kommunni var ýtt um tvö sæti til hægri, og það er að margfalda með 100.", "hint": ""}]}, {"title": "Samlagning og frádráttur", "pages": "bls. 72–79", "color": "#5d4037", "mundu": ["Skrifaðu <b>kommu undir kommu<\/b> þegar þú setur dæmið upp.", "Bættu við núllum ef aukastafirnir eru ekki jafn margir: 12,75 + 4,6 → 12,75 + 4,60.", "Heil tala hefur kommu aftast: 15 = 15,0 og 5 = 5,00."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "num", "q": "5,6 + 3,8 = ?", "a": 9.4, "unit": null, "hint": "Tíundu hlutarnir: 6 + 8 = 14, svo 1 fer yfir á einingarnar.", "why": "5,6 + 3,8 = 9,4.", "show": "9,4"}, {"t": "num", "q": "14,85 + 3,7 = ?", "a": 18.55, "unit": null, "hint": "Komma undir kommu: 14,85 + 3,70.", "why": "14,85 + 3,70 = 18,55.", "show": "18,55"}, {"t": "num", "q": "9,3 − 4,6 = ?", "a": 4.7, "unit": null, "hint": "Þú getur ekki tekið 6 frá 3, svo þú færð lánaðan einn heilan.", "why": "9,3 − 4,6 = 4,7.", "show": "4,7"}, {"t": "num", "q": "13 − 5,8 = ?", "a": 7.2, "unit": null, "hint": "Skrifaðu 13 sem 13,0.", "why": "13,0 − 5,8 = 7,2.", "show": "7,2"}, {"t": "num", "q": "5,98 + 0,02 = ?", "a": 6.0, "unit": null, "hint": "Hvað vantar upp á 5,98 til að fá 6?", "why": "0,98 + 0,02 = 1, svo 5,98 + 0,02 = 6.", "show": "6"}, {"t": "num", "q": "8,04 − 0,1 = ?", "a": 7.94, "unit": null, "hint": "0,1 = 0,10. Taktu 10 hundraðshluta frá 8,04.", "why": "8,04 − 0,10 = 7,94.", "show": "7,94"}, {"t": "num", "q": "Í töfraferningnum er summan alltaf <b>7,5<\/b>: í hverri línu, hverjum dálki og á ská. Hvaða tala á að vera í gula reitnum?<svg class=\"pic\" viewBox=\"0 0 262 262\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"45.0\" y=\"55.0\" text-anchor=\"middle\" font-size=\"28\">1,0<\/text><rect x=\"88\" y=\"2\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"131.0\" y=\"55.0\" text-anchor=\"middle\" font-size=\"28\">3,5<\/text><rect x=\"174\" y=\"2\" width=\"86\" height=\"86\" fill=\"#fff3c4\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"217.0\" y=\"55.0\" text-anchor=\"middle\" font-size=\"28\">?<\/text><rect x=\"2\" y=\"88\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"45.0\" y=\"141.0\" text-anchor=\"middle\" font-size=\"28\">4,5<\/text><rect x=\"88\" y=\"88\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"131.0\" y=\"141.0\" text-anchor=\"middle\" font-size=\"28\">2,5<\/text><rect x=\"174\" y=\"88\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"217.0\" y=\"141.0\" text-anchor=\"middle\" font-size=\"28\">0,5<\/text><rect x=\"2\" y=\"174\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"45.0\" y=\"227.0\" text-anchor=\"middle\" font-size=\"28\">2,0<\/text><rect x=\"88\" y=\"174\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"131.0\" y=\"227.0\" text-anchor=\"middle\" font-size=\"28\">1,5<\/text><rect x=\"174\" y=\"174\" width=\"86\" height=\"86\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"217.0\" y=\"227.0\" text-anchor=\"middle\" font-size=\"28\">4,0<\/text><\/svg>", "a": 3.0, "unit": null, "hint": "Leggðu saman hinar tvær tölurnar í efstu línunni og dragðu frá 7,5.", "why": "1,0 + 3,5 = 4,5 og 7,5 − 4,5 = 3,0.", "show": "3,0"}, {"t": "num", "q": "Haukur hjólar 3,7 km í skólann og svo 2,5 km á körfuboltaæfingu. Hve marga km hjólar hann alls?", "a": 6.2, "unit": "km", "hint": "Leggðu vegalengdirnar saman.", "why": "3,7 + 2,5 = 6,2 km.", "show": "6,2 km"}, {"t": "num", "q": "Ásgeir ætlar að hlaupa 4 km. Hann er búinn með 2,35 km. Hve margir km eru eftir?", "a": 1.65, "unit": "km", "hint": "Skrifaðu 4 sem 4,00.", "why": "4,00 − 2,35 = 1,65 km.", "show": "1,65 km"}]}, {"title": "Margföldun", "pages": "bls. 80–82", "color": "#ad1457", "mundu": ["Reiknaðu eins og kommurnar væru ekki til, og settu svo kommuna inn: 3 · 14 = 42, svo 3 · 1,4 = 4,2.", "Svarið hefur jafn marga aukastafi og tugabrotið í dæminu.", "Athugaðu svarið með því að námunda: 7 · 4,9 er nálægt 7 · 5 = 35."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "num", "q": "4 · 1,3 = ?", "a": 5.2, "unit": null, "hint": "4 · 13 = 52. Hvar á komman að vera?", "why": "4 · 1,3 = 1,3 + 1,3 + 1,3 + 1,3 = 5,2.", "show": "5,2"}, {"t": "num", "q": "6 · 0,7 = ?", "a": 4.2, "unit": null, "hint": "6 · 7 = 42. Svarið hefur einn aukastaf.", "why": "6 · 7 tíundu hlutar = 42 tíundu hlutar = 4,2.", "show": "4,2"}, {"t": "num", "q": "4 · 1,85 = ?", "a": 7.4, "unit": null, "hint": "4 · 1 = 4 og 4 · 0,85 = 3,40.", "why": "4 · 1 = 4, 4 · 0,85 = 3,4, samtals 7,4.", "show": "7,4"}, {"t": "num", "q": "5 · 2,8 = ?", "a": 14.0, "unit": null, "hint": "5 · 2 = 10 og 5 · 0,8 = 4,0.", "why": "10 + 4 = 14.", "show": "14"}, {"t": "mc", "q": "Hvaða svar er rétt? 8 · 3,9 = ?", "opts": ["31,2", "312", "3,12"], "a": "31,2", "why": "3,9 er næstum 4 og 8 · 4 = 32. Svarið er nálægt 32, svo það er 31,2.", "hint": ""}, {"t": "mc", "q": "Hvaða svar er rétt? 4 · 7,05 = ?", "opts": ["28,2", "2,82", "282"], "a": "28,2", "why": "7,05 er næstum 7 og 4 · 7 = 28. Svarið er nálægt 28, svo það er 28,2.", "hint": ""}]}, {"title": "Peningar", "pages": "bls. 83–86", "color": "#6a1b9a", "mundu": ["Í gömlu dæmunum eru krónur með aurum: 2,45 kr. = 2 krónur og 45 aurar.", "Til baka = það sem þú áttir − það sem þú borgaðir.", "Um það bil? Námundaðu fyrst og reiknaðu svo."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "num", "q": "Í gömlu dæmi kostar tyggjó 1,85 kr. Grétar kaupir 6 stykki. Hvað borgar hann?", "a": 11.1, "unit": "kr.", "hint": "6 · 1 = 6 og 6 · 0,85 = 5,10.", "why": "6 · 1,85 = 11,10 kr.", "show": "11,10 kr."}, {"t": "num", "q": "Haukur á 40 kr. Hann kaupir bók á 23,45 kr. Hvað fær hann til baka?", "a": 16.55, "unit": "kr.", "hint": "Skrifaðu 40 sem 40,00 og dragðu frá.", "why": "40,00 − 23,45 = 16,55 kr.", "show": "16,55 kr."}, {"t": "num", "q": "4 karamellur kosta samtals 3,20 kr. Hvað kostar ein karamella?", "a": 0.8, "unit": "kr.", "hint": "3,20 kr. eru 320 aurar. Deildu með 4.", "why": "320 : 4 = 80 aurar = 0,80 kr.", "show": "0,80 kr."}, {"t": "mc", "q": "Ýmir kaupir þrennt: á 39,90 kr., 20,10 kr. og 59,95 kr. Um það bil hvað kostar þetta samtals?", "opts": ["120 kr.", "100 kr.", "140 kr.", "1200 kr."], "a": "120 kr.", "why": "Námundaðu: 40 + 20 + 60 = 120 kr.", "hint": ""}]}, {"title": "Námundun", "pages": "verkefnablöð 6.36–6.37", "color": "#455a64", "mundu": ["Skoðaðu tölustafinn <b>á eftir<\/b> sætinu sem þú námundar að.", "0, 1, 2, 3 eða 4: niður. 5, 6, 7, 8 eða 9: upp.", "3,47 að næsta tíunda hluta: 7 er á eftir 4, svo upp í 3,5."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "num", "q": "Námundaðu 5,86 að næsta tíunda hluta.", "a": 5.9, "unit": null, "hint": "Er 5,86 nær 5,8 eða 5,9? Skoðaðu hundraðshlutana: 6.", "why": "6 hundraðshlutar eru 5 eða meira, svo upp: 5,9.", "show": "5,9"}, {"t": "num", "q": "Námundaðu 8,52 að næstu heilu tölu.", "a": 9.0, "unit": null, "hint": "Skoðaðu fyrsta aukastafinn: 5.", "why": "Fyrsti aukastafurinn er 5, svo upp: 9.", "show": "9"}, {"t": "mc", "q": "Hvaða tala verður <b>3,7<\/b> þegar hún er námunduð að næsta tíunda hluta?", "opts": ["3,67", "3,75", "3,62", "3,79"], "a": "3,67", "why": "3,67 er nær 3,7 en 3,6. 3,75 og 3,79 verða 3,8 og 3,62 verður 3,6.", "hint": ""}]}, {"title": "Æfðu kaflaprófið", "pages": "bls. 88–92", "color": "#1b5e20", "mundu": ["Sylvía mælti með því að æfa sig á prófa- og æfingasíðunum í kaflanum. Þessi hluti fylgir kaflaprófinu á bls. 88–89 og æfingunum á bls. 90–92, með nýjum tölum.", "Gerðu þennan hluta síðast, eins og alvöru próf. Lestu Mundu!-kassana fyrir ofan ef þú festist."], "link": "https://vefir.mms.is/stika/stika_2a.html", "items": [{"t": "label", "q": "Hvaða tala á heima við hvert númer?", "slots": ["0,14", "0,23", "0,39", "0,46"], "extra": ["0,023", "3,9", "0,64"], "why": "Hvert lítið strik er 0,01. Svörin eru 0,14, 0,23, 0,39 og 0,46.", "svg": "<svg class=\"dia\" viewBox=\"0 0 560 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"110\" x2=\"520\" y2=\"110\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"40.0\" y1=\"98\" x2=\"40.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"49.6\" y1=\"103\" x2=\"49.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"59.2\" y1=\"103\" x2=\"59.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"68.8\" y1=\"103\" x2=\"68.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"78.4\" y1=\"103\" x2=\"78.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"88.0\" y1=\"103\" x2=\"88.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"97.6\" y1=\"103\" x2=\"97.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"107.2\" y1=\"103\" x2=\"107.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"116.8\" y1=\"103\" x2=\"116.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"126.4\" y1=\"103\" x2=\"126.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"136.0\" y1=\"98\" x2=\"136.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"145.6\" y1=\"103\" x2=\"145.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"155.2\" y1=\"103\" x2=\"155.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"164.8\" y1=\"103\" x2=\"164.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"174.4\" y1=\"103\" x2=\"174.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"184.0\" y1=\"103\" x2=\"184.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"193.6\" y1=\"103\" x2=\"193.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"203.2\" y1=\"103\" x2=\"203.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"212.8\" y1=\"103\" x2=\"212.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"222.4\" y1=\"103\" x2=\"222.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"232.0\" y1=\"98\" x2=\"232.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"241.6\" y1=\"103\" x2=\"241.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"251.2\" y1=\"103\" x2=\"251.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"260.8\" y1=\"103\" x2=\"260.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"270.4\" y1=\"103\" x2=\"270.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"280.0\" y1=\"103\" x2=\"280.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"289.6\" y1=\"103\" x2=\"289.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"299.2\" y1=\"103\" x2=\"299.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"308.8\" y1=\"103\" x2=\"308.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"318.4\" y1=\"103\" x2=\"318.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"328.0\" y1=\"98\" x2=\"328.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"337.6\" y1=\"103\" x2=\"337.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"347.2\" y1=\"103\" x2=\"347.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"356.8\" y1=\"103\" x2=\"356.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"366.4\" y1=\"103\" x2=\"366.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"376.0\" y1=\"103\" x2=\"376.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"385.6\" y1=\"103\" x2=\"385.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"395.2\" y1=\"103\" x2=\"395.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"404.8\" y1=\"103\" x2=\"404.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"414.4\" y1=\"103\" x2=\"414.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"424.0\" y1=\"98\" x2=\"424.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"433.6\" y1=\"103\" x2=\"433.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"443.2\" y1=\"103\" x2=\"443.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"452.8\" y1=\"103\" x2=\"452.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"462.4\" y1=\"103\" x2=\"462.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"472.0\" y1=\"103\" x2=\"472.0\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"481.6\" y1=\"103\" x2=\"481.6\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"491.2\" y1=\"103\" x2=\"491.2\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"500.8\" y1=\"103\" x2=\"500.8\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"510.4\" y1=\"103\" x2=\"510.4\" y2=\"117\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"520.0\" y1=\"98\" x2=\"520.0\" y2=\"122\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"40.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0<\/text><text x=\"136.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,1<\/text><text x=\"232.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,2<\/text><text x=\"328.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,3<\/text><text x=\"424.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,4<\/text><text x=\"520.0\" y=\"148\" text-anchor=\"middle\" font-size=\"20\">0,5<\/text><g class=\"mk\" data-n=\"1\"><line class=\"ld\" x1=\"174.4\" y1=\"100\" x2=\"174.4\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"174.4\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"174.4\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">1<\/text><\/g><g class=\"mk\" data-n=\"2\"><line class=\"ld\" x1=\"260.8\" y1=\"100\" x2=\"260.8\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"260.8\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"260.8\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">2<\/text><\/g><g class=\"mk\" data-n=\"3\"><line class=\"ld\" x1=\"414.4\" y1=\"100\" x2=\"414.4\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"414.4\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"414.4\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">3<\/text><\/g><g class=\"mk\" data-n=\"4\"><line class=\"ld\" x1=\"481.6\" y1=\"100\" x2=\"481.6\" y2=\"70\" stroke-width=\"2\"/><circle class=\"bub\" cx=\"481.6\" cy=\"52\" r=\"18\" stroke-width=\"2.5\"/><text x=\"481.6\" y=\"59\" text-anchor=\"middle\" font-size=\"20\">4<\/text><\/g><\/svg>"}, {"t": "order", "q": "Raðaðu frá þeirri <b>minnstu<\/b> til þeirrar <b>stærstu<\/b>.", "steps": ["0,1", "0,4", "0,6", "0,8", "1,2", "1,5", "1,7"], "why": "Fyrst þær sem byrja á 0, svo þær sem byrja á 1."}, {"t": "order", "q": "Raðaðu frá þeirri <b>minnstu<\/b> til þeirrar <b>stærstu<\/b>.", "steps": ["0,03", "0,04", "0,07", "0,08", "0,1", "0,11", "0,15"], "why": "0,1 = 0,10, svo hún kemur á eftir 0,08 og á undan 0,11."}, {"t": "num", "q": "Hvaða tala kemur næst? 0,3 – 0,65 – 1,0 – ?", "a": 1.35, "unit": null, "hint": "Hve mikið bætist við í hverju skrefi?", "why": "Það bætist alltaf 0,35 við: 1,00 + 0,35 = 1,35.", "show": "1,35"}, {"t": "num", "q": "Hvaða tala kemur næst? 0,016 – 0,022 – 0,028 – ?", "a": 0.034, "unit": null, "hint": "Berðu saman 0,016 og 0,022.", "why": "Það bætist alltaf 0,006 við: 0,028 + 0,006 = 0,034.", "show": "0,034"}, {"t": "num", "q": "Hvaða tala kemur næst? 0,012 – 0,014 – 0,018 – 0,024 – ?", "a": 0.032, "unit": null, "hint": "Bilin stækka: +0,002, +0,004, +0,006 … Hvað kemur næst?", "why": "Bilin eru 0,002, 0,004 og 0,006, svo næst kemur +0,008: 0,024 + 0,008 = 0,032.", "show": "0,032"}, {"t": "num", "q": "Hvaða tala vantar? 0,04 – ? – 0,22 – 0,31", "a": 0.13, "unit": null, "hint": "Hve mikið er bilið milli 0,22 og 0,31?", "why": "Bilið er 0,09: 0,04 + 0,09 = 0,13.", "show": "0,13"}, {"t": "num", "q": "Hvaða tala vantar? 1,6 – 0,8 – ? – 0,2", "a": 0.4, "unit": null, "hint": "Hvað gerist á milli 1,6 og 0,8?", "why": "Talan helmingast í hverju skrefi: 0,8 : 2 = 0,4.", "show": "0,4"}, {"t": "num", "q": "Skrifaðu með tölustöfum: <i>sjö hundruð og níu komma þrír<\/i>", "a": 709.3, "unit": null, "hint": "Sjö hundruð og níu = 709. Engir tugir.", "why": "709 og 3 tíundu hlutar: 709,3.", "show": "709,3"}, {"t": "num", "q": "Skrifaðu sem eina tölu: 4000 + 600 + 0,8 + 0,005", "a": 4600.805, "unit": null, "hint": "Engir tugir og engar einingar, og enginn hundraðshluti: þar koma núll.", "why": "4600 og 0,805: 4600,805.", "show": "4600,805"}, {"t": "num", "q": "Skrifaðu töluna: 7 hundruð, 4 tugir, 2 einingar, 5 tíundu hlutar og 6 hundraðshlutar", "a": 742.56, "unit": null, "hint": "Hundruð, tugir og einingar fyrir framan kommuna.", "why": "742 og 0,56: 742,56.", "show": "742,56"}, {"t": "mc", "q": "Hvernig er 8027,306 sundurliðað?", "opts": ["8000 + 20 + 7 + 0,3 + 0,006", "8000 + 200 + 7 + 0,3 + 0,006", "8000 + 20 + 7 + 0,3 + 0,06", "800 + 20 + 7 + 0,3 + 0,006"], "a": "8000 + 20 + 7 + 0,3 + 0,006", "why": "8 þúsund, 0 hundruð, 2 tugir, 7 einingar, 3 tíundu, 0 hundraðshlutar og 6 þúsundustu.", "hint": ""}, {"t": "num", "q": "6,8 + 5,7 = ?", "a": 12.5, "unit": null, "hint": "8 + 7 = 15 tíundu hlutar, 1 fer yfir.", "why": "6,8 + 5,7 = 12,5.", "show": "12,5"}, {"t": "num", "q": "358,6 + 74,8 = ?", "a": 433.4, "unit": null, "hint": "Komma undir kommu, og passaðu að flytja á milli sæta.", "why": "358,6 + 74,8 = 433,4.", "show": "433,4"}, {"t": "num", "q": "42,3 − 17,8 = ?", "a": 24.5, "unit": null, "hint": "Þú þarft að fá lánað bæði í tíundu hlutunum og einingunum.", "why": "42,3 − 17,8 = 24,5.", "show": "24,5"}, {"t": "num", "q": "30 − 8,6 = ?", "a": 21.4, "unit": null, "hint": "Skrifaðu 30 sem 30,0.", "why": "30,0 − 8,6 = 21,4.", "show": "21,4"}, {"t": "num", "q": "509,9 + 0,1 = ?", "a": 510.0, "unit": null, "hint": "9 tíundu + 1 tíundi = 1 heill.", "why": "509,9 + 0,1 = 510,0 = 510.", "show": "510"}, {"t": "num", "q": "6200,7 − 0,1 = ?", "a": 6200.6, "unit": null, "hint": "Bara tíundu hlutarnir breytast.", "why": "6200,7 − 0,1 = 6200,6.", "show": "6200,6"}, {"t": "num", "q": "Grétar kaupir 3 bækur á 14,60 kr. stykkið og borgar með 50 kr. Hvað fær hann til baka?", "a": 6.2, "unit": "kr.", "hint": "Reiknaðu fyrst hvað bækurnar kosta: 3 · 14,60.", "why": "3 · 14,60 = 43,80 kr. og 50,00 − 43,80 = 6,20 kr.", "show": "6,20 kr."}, {"t": "num", "q": "9 · 0,4 = ?", "a": 3.6, "unit": null, "hint": "9 · 4 = 36. Einn aukastafur.", "why": "9 · 0,4 = 3,6.", "show": "3,6"}, {"t": "num", "q": "6 · 5,7 = ?", "a": 34.2, "unit": null, "hint": "6 · 5 = 30 og 6 · 0,7 = 4,2.", "why": "30 + 4,2 = 34,2.", "show": "34,2"}, {"t": "num", "q": "4 · 9,3 = ?", "a": 37.2, "unit": null, "hint": "4 · 9 = 36 og 4 · 0,3 = 1,2.", "why": "36 + 1,2 = 37,2.", "show": "37,2"}, {"t": "num", "q": "2,73 · 100 = ?", "a": 273.0, "unit": null, "hint": "Kommunni er ýtt um tvö sæti til hægri.", "why": "2,73 → 273.", "show": "273"}, {"t": "num", "q": "4,08 · 100 = ?", "a": 408.0, "unit": null, "hint": "Kommunni er ýtt um tvö sæti til hægri.", "why": "4,08 → 408.", "show": "408"}, {"t": "mc", "q": "Hvaða svar er rétt? 7 · 4,98 = ?", "opts": ["34,86", "3,486", "348,6"], "a": "34,86", "why": "4,98 er næstum 5 og 7 · 5 = 35. Svarið er aðeins minna en 35.", "hint": ""}, {"t": "mc", "q": "Hvert er gildi tölustafsins <b>3<\/b> í tölunni 712,03?", "opts": ["3", "0,3", "0,03", "0,003"], "a": "0,03", "why": "3 er annar tölustafurinn á eftir kommunni, í sæti hundraðshlutanna.", "hint": ""}, {"t": "mc", "q": "Hvernig er 305,047 lesið?", "opts": ["Þrjú hundruð og fimm komma núll fjórir sjö", "Þrjú hundruð og fimm komma fjörutíu og sjö", "Þrjú hundruð og fimmtíu komma núll fjórir sjö", "Þrjátíu og fimm komma núll fjórir sjö"], "a": "Þrjú hundruð og fimm komma núll fjórir sjö", "why": "Aukastafirnir eru lesnir einn í einu: núll, fjórir, sjö.", "hint": ""}]}]};
+const $ = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const HINTS = { mc: "Pikkaðu á rétta svarið", tf: "Rétt eða rangt?", label: "Tala → númer á línunni",
+  match: "Pikkaðu á eitt í hvorum dálki", sort: "Pikkaðu á orð, svo á körfu", order: "Pikkaðu í réttri röð", type: "Skrifaðu svarið",
+  frac: "Skrifaðu almennt brot", num: "Skrifaðu töluna (með kommu)" };
+const tasks = [];  // {el, sec, state: null|'ok'|'meh', reset}
+
+function flash(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), 700); }
+
+function feedback(box, it, clean) {
+  const fb = box.querySelector('.fb');
+  fb.className = 'fb show yes';
+  fb.innerHTML = (clean ? '<b>Vel gert!</b> ' : '<b>Komið!</b> ') + (it.why || '') +
+    (it.link ? ` <a href="${it.link}" target="_blank" rel="noopener">Skoða í bókinni (${it.linkText})</a>` : '');
+}
+function tryAgain(box, msg) { const fb = box.querySelector('.fb'); fb.className = 'fb show try'; fb.innerHTML = msg; }
+
+function finish(t, clean) {
+  t.state = clean ? 'ok' : 'meh';
+  t.el.classList.add(clean ? 'ok' : 'meh');
+  feedback(t.el, t.it, clean);
+  update();
+}
+
+function build(t) {
+  const it = t.it, box = t.el;
+  box.className = 'task'; box.innerHTML = '';
+  box.append($('div', 't-head', `<span>Verkefni ${t.no}</span><span class="hint">${HINTS[it.t]}</span>`));
+  box.append($('div', 'q', it.q));
+  const body = $('div'); box.append(body); box.append($('div', 'fb'));
+  let miss = 0;
+  const done = () => finish(t, miss === 0);
+
+  if (it.t === 'mc' || it.t === 'tf') {
+    const opts = it.t === 'tf' ? [['Rétt', true], ['Rangt', false]] : shuffle(it.opts).map(o => [o, o]);
+    const wrap = $('div', it.t === 'tf' ? 'tf' : 'opts' + (opts.length === 4 ? ' two' : ''));
+    const btns = opts.map(([txt, val]) => {
+      const b = $('button', 'opt', txt);
+      b.onclick = () => {
+        if (t.state) return;
+        if (val === it.a) {
+          b.classList.add('good'); btns.forEach(x => x !== b && x.classList.add('gone')); done();
+        } else {
+          miss++; b.classList.add('bad', 'gone');
+          if (it.t === 'tf' || miss >= 2) {
+            btns.forEach(x => { if (x.dataset.v === String(it.a)) x.classList.add('good'); else x.classList.add('gone'); });
+            done();
+          } else tryAgain(box, 'Ekki alveg – reyndu aftur!');
+        }
+      };
+      b.dataset.v = String(val); wrap.append(b); return b;
+    });
+    body.append(wrap);
+  }
+
+  if (it.t === 'label') {
+    const fig = $('div', 'figure', it.svg); body.append(fig);
+    const bank = $('div', 'bank'); const slots = $('div', 'slots');
+    let chip = null, slot = null; const left = new Set(it.slots.map((_, i) => i));
+    const tries = it.slots.map(() => 0);
+    const chips = shuffle(it.slots.concat(it.extra)).map(w => {
+      const c = $('button', 'chip', w); c.dataset.w = w;
+      c.onclick = () => { if (c.classList.contains('gone')) return;
+        if (slot !== null) return attempt(c, slot);
+        chips.forEach(x => x.classList.remove('picked')); chip = c; c.classList.add('picked'); };
+      bank.append(c); return c; });
+    const sbtn = it.slots.map((w, i) => {
+      const s = $('button', 'slot', `<span class="n">${i + 1}</span><span class="w">…</span>`);
+      s.onclick = () => pick(i); slots.append(s); return s; });
+    fig.querySelectorAll('.mk').forEach(g => g.addEventListener('click', () => pick(+g.dataset.n - 1)));
+    const mk = i => fig.querySelector(`.mk[data-n="${i + 1}"]`);
+    function pick(i) {
+      if (!left.has(i)) return;
+      if (chip) return attempt(chip, i);
+      sbtn.forEach(x => x.classList.remove('picked')); fig.querySelectorAll('.mk').forEach(g => g.classList.remove('on'));
+      slot = i; sbtn[i].classList.add('picked'); mk(i).classList.add('on');
+    }
+    function attempt(c, i) {
+      sbtn.forEach(x => x.classList.remove('picked')); fig.querySelectorAll('.mk').forEach(g => g.classList.remove('on'));
+      chips.forEach(x => x.classList.remove('picked')); chip = null; slot = null;
+      if (c.dataset.w === it.slots[i]) {
+        left.delete(i); c.classList.add('gone'); sbtn[i].classList.add('good');
+        sbtn[i].querySelector('.w').textContent = it.slots[i]; mk(i).classList.add('ok');
+        box.querySelector('.fb').className = 'fb';
+        if (!left.size) done();
+      } else {
+        miss++; tries[i]++; flash(sbtn[i], 'bad'); flash(c, 'bad');
+        mk(i).classList.add('no'); setTimeout(() => mk(i).classList.remove('no'), 600);
+        if (tries[i] >= 2) {
+          const right = chips.find(x => x.dataset.w === it.slots[i] && !x.classList.contains('gone'));
+          if (right) flash(right, 'pulse');
+          tryAgain(box, `Vísbending: rétta orðið fyrir númer ${i + 1} blikkar.`);
+        } else tryAgain(box, 'Ekki alveg – reyndu annað orð!');
+      }
+    }
+    body.append(bank, slots);
+  }
+
+  if (it.t === 'match') {
+    const m = $('div', 'match'), L = $('div', 'col'), R = $('div', 'col');
+    let a = null, b = null, left = it.pairs.length;
+    const mk = (txt, key, side) => { const x = $('button', 'side', txt); x.dataset.k = key;
+      x.onclick = () => { if (x.classList.contains('good')) return;
+        const cur = side === 'L' ? a : b; if (cur) cur.classList.remove('picked');
+        if (side === 'L') a = x; else b = x; x.classList.add('picked'); check(); }; return x; };
+    shuffle(it.pairs.map((p, i) => [p[0], i])).forEach(([t0, i]) => L.append(mk(t0, i, 'L')));
+    shuffle(it.pairs.map((p, i) => [p[1], i])).forEach(([t1, i]) => R.append(mk(t1, i, 'R')));
+    function check() {
+      if (!a || !b) return;
+      const x = a, y = b; a = b = null; x.classList.remove('picked'); y.classList.remove('picked');
+      if (x.dataset.k === y.dataset.k) { x.classList.add('good'); y.classList.add('good'); box.querySelector('.fb').className = 'fb'; if (!--left) done(); }
+      else { miss++; flash(x, 'bad'); flash(y, 'bad'); tryAgain(box, 'Þetta passar ekki saman – reyndu aftur!'); }
+    }
+    m.append(L, R); body.append(m);
+  }
+
+  if (it.t === 'sort') {
+    const bank = $('div', 'bank'), bins = $('div', 'bins');
+    let chip = null, left = it.items.length;
+    const chips = shuffle(it.items).map(([w, k]) => { const c = $('button', 'chip', w); c.dataset.k = k;
+      c.onclick = () => { if (c.classList.contains('gone')) return; chips.forEach(x => x.classList.remove('picked')); chip = c; c.classList.add('picked'); };
+      bank.append(c); return c; });
+    it.bins.forEach((name, k) => { const bn = $('div', 'bin', `<h4>${name}</h4><div class="in"></div>`);
+      bn.onclick = () => { if (!chip) { tryAgain(box, 'Pikkaðu fyrst á orð, svo á körfuna.'); return; }
+        const c = chip; chip = null; c.classList.remove('picked');
+        if (+c.dataset.k === k) { c.classList.add('gone'); c.style.display = 'none';
+          bn.querySelector('.in').append($('span', '', c.textContent)); box.querySelector('.fb').className = 'fb'; if (!--left) done(); }
+        else { miss++; flash(c, 'bad'); flash(bn, 'bad'); tryAgain(box, 'Ekki þessi karfa – reyndu hina!'); } };
+      bins.append(bn); });
+    body.append(bank, bins);
+  }
+
+  if (it.t === 'order') {
+    const seq = $('ol', 'seq'), bank = $('div', 'bank'); let next = 0;
+    const lis = it.steps.map(() => { const li = $('li', '', '…'); seq.append(li); return li; });
+    shuffle(it.steps).forEach(w => { const c = $('button', 'chip', w);
+      c.onclick = () => { if (c.classList.contains('gone')) return;
+        if (w === it.steps[next]) { c.classList.add('gone'); c.style.display = 'none'; lis[next].textContent = w; lis[next].classList.add('good');
+          box.querySelector('.fb').className = 'fb'; if (++next === it.steps.length) done(); }
+        else { miss++; flash(c, 'bad'); tryAgain(box, `Ekki alveg – hvað kemur nr. ${next + 1}?`); } };
+      bank.append(c); });
+    body.append(seq, bank);
+  }
+
+  if (it.t === 'type') {
+    // Misses reveal the answer step by step, but he always has to type it himself to finish.
+    const row = $('div', 'typ'), inp = $('input'), go = $('button', 'opt go', 'Athuga'), clue = $('div', 'clue');
+    inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
+    inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off');
+    row.append(inp, go); body.append(row, clue);
+    const norm = s => s.toLowerCase().replace(/[‐-—]/g, '-').replace(/\s*-\s*/g, '-')
+      .replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+    const ok = it.a.map(norm), main = it.a[0];
+    const close = (x, y) => { if (Math.abs(x.length - y.length) > 1) return false;
+      const d = Array.from({ length: x.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= y.length; j++) d[0][j] = j;
+      for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++)
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+      return d[x.length][y.length] <= 1; };
+    const letters = [...main].filter(c => /[a-z]/i.test(c)).length;
+    const mask = k => { let n = 0; return [...main].map(c => c === ' ' ? ' ' : !/[a-z]/i.test(c) ? c : (n++ < k ? c : '_')).join(' '); };
+    function check() {
+      if (t.state) return;
+      const v = norm(inp.value);
+      if (!v) return;
+      if (ok.includes(v)) { inp.value = main; inp.disabled = true; inp.classList.add('good'); go.classList.add('gone'); clue.textContent = ''; done(); return; }
+      miss++; flash(inp, 'bad');
+      const near = ok.some(o => close(v, o)) ? 'Næstum því – athugaðu stafsetninguna! ' : 'Ekki alveg. ';
+      if (miss === 1) { clue.textContent = mask(1); tryAgain(box, `${near}Vísbending: byrjar á <b>${main[0]}</b> og er ${letters} stafir.`); }
+      else if (miss === 2) { clue.textContent = mask(Math.ceil(letters / 2)); tryAgain(box, `${near}Hér er helmingurinn af stöfunum.`); }
+      else { clue.textContent = mask(letters); tryAgain(box, 'Svona er það skrifað. Skrifaðu það núna sjálfur.'); }
+      inp.select();
+    }
+    go.onclick = check;
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+  }
+
+  if (it.t === 'frac' || it.t === 'num') {
+    // frac: any equivalent fraction counts (6/12 = 1/2), as in the book's answers. Misses give
+    // it.hint, then the denominator, then the whole answer, which he still has to type.
+    const row = $('div', 'fr'), go = $('button', 'opt go', 'Athuga'), clue = $('div', 'clue');
+    const box2 = () => { const i = $('input'); i.type = 'text'; i.inputMode = 'decimal'; i.autocomplete = 'off'; return i; };
+    const top = box2(), bot = it.t === 'frac' ? box2() : null;
+    if (bot) { const st = $('span', 'stack'); st.append(top, $('i'), bot); row.append(st); }
+    else { top.classList.add('wide'); row.append(top); if (it.unit) row.append($('span', '', it.unit)); }
+    row.append(go); body.append(row, clue);
+    const n = s => s.value.trim() === '' ? NaN : Number(s.value.trim().replace(',', '.'));
+    const show = it.show || (it.t === 'frac' ? `${it.a[0]}/${it.a[1]}` : String(it.a));
+    function check() {
+      if (t.state) return;
+      const x = n(top), y = bot ? n(bot) : 1;
+      if (isNaN(x) || isNaN(y)) return;
+      const right = bot ? (y > 0 && x * it.a[1] === y * it.a[0]) : x === it.a;
+      if (right) { [top, bot].forEach(i => i && (i.disabled = true, i.classList.add('good'))); go.classList.add('gone'); clue.textContent = ''; done(); return; }
+      miss++; flash(row, 'bad');
+      if (miss === 1) tryAgain(box, 'Ekki alveg. ' + (it.hint || ''));
+      else if (miss === 2 && bot) tryAgain(box, `Vísbending: neðri talan (allir möguleikarnir) er <b>${it.a[1]}</b>.`);
+      else { clue.textContent = show; tryAgain(box, 'Svona er svarið. Skrifaðu það núna sjálfur.'); }
+    }
+    go.onclick = check;
+    [top, bot].forEach(i => i && (i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } }));
+  }
+}
+
+function update() {
+  const n = tasks.length, d = tasks.filter(t => t.state).length, s = tasks.filter(t => t.state === 'ok').length;
+  document.getElementById('prog').textContent = `${d} / ${n}`;
+  document.getElementById('stars').textContent = s;
+  document.getElementById('barfill').style.width = (100 * d / n) + '%';
+  DATA.sections.forEach((sec, i) => { const all = tasks.filter(t => t.sec === i);
+    document.getElementById('nav-' + i).classList.toggle('done', all.every(t => t.state)); });
+  const end = document.getElementById('end');
+  if (d < n) { end.innerHTML = `<div>Þú ert búinn með <b>${d}</b> af <b>${n}</b> verkefnum.</div>`; return; }
+  const hard = tasks.filter(t => t.state === 'meh').length;
+  const star = s % 10 === 1 && s % 100 !== 11 ? 'stjarna' : 'stjörnur';
+  const msg = hard === 1 ? 'Eitt verkefni var erfitt. Æfðu það aftur þangað til þú færð stjörnu fyrir það.'
+    : hard ? `${hard} verkefni voru erfið. Æfðu þau aftur þangað til þú færð stjörnu fyrir þau öll.` : 'Fullkomið – þú kannt þetta!';
+  end.innerHTML = `<div class="big">Búið! ${s} ${star} af ${n}</div><p>${msg}</p>`;
+  if (hard) { const b = $('button', '', 'Æfa erfiðu verkefnin aftur'); b.onclick = () => redo(t => t.state === 'meh'); end.append(b); }
+  const all = $('button', 'alt', 'Byrja upp á nýtt'); all.onclick = () => redo(() => true); end.append(all);
+}
+
+function redo(which) {
+  const list = tasks.filter(which);
+  list.forEach(t => { t.state = null; build(t); });
+  update();
+  if (list[0]) list[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+(function init() {
+  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  let no = 0;
+  DATA.sections.forEach((sec, i) => {
+    const s = $('section', 'sec'); s.id = 'k' + i;
+    s.append($('div', 'sec-head', `<h2>${i + 1}. ${sec.title}</h2><span class="pg"><a href="${sec.link}" target="_blank" rel="noopener">${sec.pages}</a></span>`));
+    s.lastChild.style.background = sec.color;
+    s.append($('div', 'mundu', '<h3>Mundu!</h3><ul>' + sec.mundu.map(m => `<li>${m}</li>`).join('') + '</ul>'));
+    sec.items.forEach(it => { const el = $('div'); s.append(el); const t = { it, el, sec: i, no: ++no, state: null }; tasks.push(t); build(t); });
+    app.append(s);
+    const a = $('a', '', sec.title); a.href = '#k' + i; a.id = 'nav-' + i; nav.append(a);
+  });
+  update();
+})();
+</script>
+</body>
+</html>

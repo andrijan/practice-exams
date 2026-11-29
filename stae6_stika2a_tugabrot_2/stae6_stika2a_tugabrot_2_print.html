@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<title>STÆRÐFRÆÐI 6. bekkur – Tugabrot, æfing 2</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --rule: #000;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+  body {
+    max-width: 170mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+  h1 {
+    text-align: center;
+    font-size: 18pt;
+    margin: 0 0 0.3rem;
+    font-weight: 700;
+  }
+  .subtitle {
+    text-align: center;
+    font-style: italic;
+    margin: 0 0 1.5rem;
+    font-size: 11pt;
+  }
+  h2 {
+    font-size: 14pt;
+    margin: 1.4rem 0 0.6rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1.5px solid var(--rule);
+  }
+  h3 {
+    font-size: 12pt;
+    margin: 1rem 0 0.4rem;
+    font-style: italic;
+  }
+  .question {
+    margin: 0.8rem 0;
+    padding: 0.4rem 0 0.4rem 0.6rem;
+    border-left: 1.5px solid var(--rule);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .q-num { font-weight: 700; margin-right: 0.3rem; }
+  .prompt { margin-bottom: 0.4rem; }
+  .subq { margin: 0.3rem 0 0.3rem 1.2rem; }
+  .subq-label { font-weight: 700; margin-right: 0.3rem; }
+  .figure {
+    margin: 0.4rem 0 0.6rem;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure svg {
+    max-width: 360px;
+    width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .figure svg text {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 11pt;
+    fill: #000;
+  }
+  .figure svg .stroke { fill: none; stroke: #000; stroke-width: 1.2; stroke-linejoin: round; }
+  .figure svg .dashed { fill: none; stroke: #000; stroke-width: 1; stroke-dasharray: 3 2; }
+  .figure svg .fill-light { fill: #f0f0f0; stroke: #000; stroke-width: 1.2; }
+  .figure svg .arc { fill: none; stroke: #000; stroke-width: 1.5; }
+  .figure svg .red { fill: #000; }
+  .figure svg .pt { fill: #000; }
+
+  .note { font-style: italic; font-size: 10.5pt; }
+  hr { border: none; border-top: 1px solid var(--rule); margin: 1.2rem 0; }
+
+  .answerline {
+    margin-top: 0.6rem;
+    border-top: 1px dotted #000;
+    padding-top: 0.4rem;
+    font-size: 11pt;
+  }
+  .answerline-blank {
+    margin-top: 0.4rem;
+    border-bottom: 1px solid #000;
+    height: 1.2rem;
+  }
+
+  .solutions {
+    page-break-before: always;
+    break-before: page;
+  }
+  .solutions h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 16pt;
+  }
+  .solutions ol { padding-left: 1.4rem; }
+  .solutions li {
+    margin: 0.3rem 0;
+    page-break-inside: avoid;
+  }
+  .solutions .working {
+    color: #000;
+    font-size: 10.5pt;
+    font-style: italic;
+    margin-left: 0.4rem;
+  }
+
+  /* hide anything explicitly marked as on-screen-only */
+  .screen-only { display: none !important; }
+
+  @media screen {
+    body {
+      max-width: 800px;
+      padding: 2rem 1rem 4rem;
+      background: #fafaf7;
+    }
+  }
+</style>
+</head>
+<body>
+<a id="back-to-list" href="../index.html" style="display:inline-block;margin:10px 0 0 12px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #ccc;color:#c8102e;font:600 15px -apple-system,'Helvetica Neue',Arial,sans-serif;text-decoration:none;position:relative;z-index:50">← Öll prófin</a><style>@media print{#back-to-list{display:none!important}}</style>
+
+<h1>STÆRÐFRÆÐI 6. bekkur – Tugabrot, æfing 2</h1>
+<p class="subtitle">Æfing 2 fyrir prófið mánudaginn 30. nóvember · Stika 2a, kafli 3, nemendabók bls. 60–92</p>
+
+<p class="note">Nafn: ______________________________</p>
+
+<style>
+  .opts span { display: inline-block; margin: .15rem 1.2rem .15rem 0; }
+  table.m { border-collapse: collapse; width: 100%; } table.m td { padding: .25rem .4rem; vertical-align: top; }
+  .mundu { border: 1px dashed #000; padding: .3rem .6rem; margin: .4rem 0 .6rem; font-size: 10.5pt; }
+  .mundu ul { margin: .2rem 0; padding-left: 1.1rem; }
+  .prompt svg.pic { display: block; margin: .4rem auto; max-width: 200px; width: 100%; height: auto; }
+  .prompt svg text, .figure svg text { font-family: Helvetica, Arial, sans-serif; }
+  .figure svg.dia .bub { fill: #fff; stroke: #000; } .figure svg.dia .ld { stroke: #000; }
+  .order span { display: inline-block; border: 1px solid #000; padding: .1rem .5rem; margin: .15rem .4rem .15rem 0; }
+</style>
+<h2>1. Tugabrot á talnalínu <small>(bls. 61–63, 66)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Fyrsti aukastafurinn eftir kommuna er <b>tíundu hlutar</b> (0,1), næsti <b>hundraðshlutar</b> (0,01) og þriðji <b>þúsundustu hlutar</b> (0,001).</li><li>Á talnalínu: teldu strikin frá tölunni vinstra megin. Hvert strik er jafn stórt skref.</li><li>10 hundraðshlutar = 1 tíundi hluti. 0,40 og 0,4 eru sama talan.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">1.</span> Hvaða tugabrot á heima við hvert númer á talnalínunni?</div><div class="figure"><svg class="dia" viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="110" x2="520" y2="110" stroke="#333" stroke-width="3"/><line x1="40.0" y1="98" x2="40.0" y2="122" stroke="#333" stroke-width="3"/><line x1="88.0" y1="103" x2="88.0" y2="117" stroke="#333" stroke-width="2"/><line x1="136.0" y1="103" x2="136.0" y2="117" stroke="#333" stroke-width="2"/><line x1="184.0" y1="103" x2="184.0" y2="117" stroke="#333" stroke-width="2"/><line x1="232.0" y1="103" x2="232.0" y2="117" stroke="#333" stroke-width="2"/><line x1="280.0" y1="98" x2="280.0" y2="122" stroke="#333" stroke-width="3"/><line x1="328.0" y1="103" x2="328.0" y2="117" stroke="#333" stroke-width="2"/><line x1="376.0" y1="103" x2="376.0" y2="117" stroke="#333" stroke-width="2"/><line x1="424.0" y1="103" x2="424.0" y2="117" stroke="#333" stroke-width="2"/><line x1="472.0" y1="103" x2="472.0" y2="117" stroke="#333" stroke-width="2"/><line x1="520.0" y1="98" x2="520.0" y2="122" stroke="#333" stroke-width="3"/><text x="40.0" y="148" text-anchor="middle" font-size="20">0</text><text x="280.0" y="148" text-anchor="middle" font-size="20">0,5</text><text x="520.0" y="148" text-anchor="middle" font-size="20">1</text><g class="mk" data-n="1"><line class="ld" x1="184.0" y1="100" x2="184.0" y2="70" stroke-width="2"/><circle class="bub" cx="184.0" cy="52" r="18" stroke-width="2.5"/><text x="184.0" y="59" text-anchor="middle" font-size="20">1</text></g><g class="mk" data-n="2"><line class="ld" x1="376.0" y1="100" x2="376.0" y2="70" stroke-width="2"/><circle class="bub" cx="376.0" cy="52" r="18" stroke-width="2.5"/><text x="376.0" y="59" text-anchor="middle" font-size="20">2</text></g><g class="mk" data-n="3"><line class="ld" x1="424.0" y1="100" x2="424.0" y2="70" stroke-width="2"/><circle class="bub" cx="424.0" cy="52" r="18" stroke-width="2.5"/><text x="424.0" y="59" text-anchor="middle" font-size="20">3</text></g></svg></div><div>Veldu úr: 0,08 · 7,0 · 0,3 · 0,7 · 0,8</div><div>1 = ______ &nbsp; 2 = ______ &nbsp; 3 = ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">2.</span> Nú er búið að stækka bilið frá 0,6 upp í 0,7. Hvaða tala á heima við hvert númer?</div><div class="figure"><svg class="dia" viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="110" x2="520" y2="110" stroke="#333" stroke-width="3"/><line x1="40.0" y1="98" x2="40.0" y2="122" stroke="#333" stroke-width="3"/><line x1="88.0" y1="103" x2="88.0" y2="117" stroke="#333" stroke-width="2"/><line x1="136.0" y1="103" x2="136.0" y2="117" stroke="#333" stroke-width="2"/><line x1="184.0" y1="103" x2="184.0" y2="117" stroke="#333" stroke-width="2"/><line x1="232.0" y1="103" x2="232.0" y2="117" stroke="#333" stroke-width="2"/><line x1="280.0" y1="98" x2="280.0" y2="122" stroke="#333" stroke-width="3"/><line x1="328.0" y1="103" x2="328.0" y2="117" stroke="#333" stroke-width="2"/><line x1="376.0" y1="103" x2="376.0" y2="117" stroke="#333" stroke-width="2"/><line x1="424.0" y1="103" x2="424.0" y2="117" stroke="#333" stroke-width="2"/><line x1="472.0" y1="103" x2="472.0" y2="117" stroke="#333" stroke-width="2"/><line x1="520.0" y1="98" x2="520.0" y2="122" stroke="#333" stroke-width="3"/><text x="40.0" y="148" text-anchor="middle" font-size="20">0,6</text><text x="280.0" y="148" text-anchor="middle" font-size="20">0,65</text><text x="520.0" y="148" text-anchor="middle" font-size="20">0,7</text><g class="mk" data-n="1"><line class="ld" x1="88.0" y1="100" x2="88.0" y2="70" stroke-width="2"/><circle class="bub" cx="88.0" cy="52" r="18" stroke-width="2.5"/><text x="88.0" y="59" text-anchor="middle" font-size="20">1</text></g><g class="mk" data-n="2"><line class="ld" x1="232.0" y1="100" x2="232.0" y2="70" stroke-width="2"/><circle class="bub" cx="232.0" cy="52" r="18" stroke-width="2.5"/><text x="232.0" y="59" text-anchor="middle" font-size="20">2</text></g><g class="mk" data-n="3"><line class="ld" x1="424.0" y1="100" x2="424.0" y2="70" stroke-width="2"/><circle class="bub" cx="424.0" cy="52" r="18" stroke-width="2.5"/><text x="424.0" y="59" text-anchor="middle" font-size="20">3</text></g></svg></div><div>Veldu úr: 0,61 · 0,64 · 0,68 · 0,068 · 6,4</div><div>1 = ______ &nbsp; 2 = ______ &nbsp; 3 = ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">3.</span> Hér er bilið frá 0,03 upp í 0,04 stækkað enn meira. Hvaða tala á heima við hvert númer?</div><div class="figure"><svg class="dia" viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="110" x2="520" y2="110" stroke="#333" stroke-width="3"/><line x1="40.0" y1="98" x2="40.0" y2="122" stroke="#333" stroke-width="3"/><line x1="88.0" y1="103" x2="88.0" y2="117" stroke="#333" stroke-width="2"/><line x1="136.0" y1="103" x2="136.0" y2="117" stroke="#333" stroke-width="2"/><line x1="184.0" y1="103" x2="184.0" y2="117" stroke="#333" stroke-width="2"/><line x1="232.0" y1="103" x2="232.0" y2="117" stroke="#333" stroke-width="2"/><line x1="280.0" y1="98" x2="280.0" y2="122" stroke="#333" stroke-width="3"/><line x1="328.0" y1="103" x2="328.0" y2="117" stroke="#333" stroke-width="2"/><line x1="376.0" y1="103" x2="376.0" y2="117" stroke="#333" stroke-width="2"/><line x1="424.0" y1="103" x2="424.0" y2="117" stroke="#333" stroke-width="2"/><line x1="472.0" y1="103" x2="472.0" y2="117" stroke="#333" stroke-width="2"/><line x1="520.0" y1="98" x2="520.0" y2="122" stroke="#333" stroke-width="3"/><text x="40.0" y="148" text-anchor="middle" font-size="20">0,03</text><text x="280.0" y="148" text-anchor="middle" font-size="20">0,035</text><text x="520.0" y="148" text-anchor="middle" font-size="20">0,04</text><g class="mk" data-n="1"><line class="ld" x1="184.0" y1="100" x2="184.0" y2="70" stroke-width="2"/><circle class="bub" cx="184.0" cy="52" r="18" stroke-width="2.5"/><text x="184.0" y="59" text-anchor="middle" font-size="20">1</text></g><g class="mk" data-n="2"><line class="ld" x1="328.0" y1="100" x2="328.0" y2="70" stroke-width="2"/><circle class="bub" cx="328.0" cy="52" r="18" stroke-width="2.5"/><text x="328.0" y="59" text-anchor="middle" font-size="20">2</text></g><g class="mk" data-n="3"><line class="ld" x1="424.0" y1="100" x2="424.0" y2="70" stroke-width="2"/><circle class="bub" cx="424.0" cy="52" r="18" stroke-width="2.5"/><text x="424.0" y="59" text-anchor="middle" font-size="20">3</text></g></svg></div><div>Veldu úr: 0,033 · 0,036 · 0,038 · 0,36 · 0,0036</div><div>1 = ______ &nbsp; 2 = ______ &nbsp; 3 = ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">4.</span> Hvaða tala er mitt á milli 0,7 og 0,8?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">5.</span> Hvaða tala er stærri en 0,3 en minni en 0,4?</div><div class="opts"><span>◯ 0,41</span><span>◯ 0,29</span><span>◯ 0,37</span><span>◯ 3,5</span></div></div>
+<h2>2. Stærra eða minna? <small>(bls. 63–65)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Berðu fyrst saman heilu tölurnar, svo tíundu hlutana, svo hundraðshlutana.</li><li>Bættu við núllum svo tölurnar hafi jafn marga aukastafi: 0,4 = 0,40 og 0,15 → 0,40 er stærri.</li><li>Fleiri tölustafir þýða <b>ekki</b> stærri tala: 0,09 er minni en 0,1.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">6.</span> Pikkaðu á tölurnar frá þeirri <b>minnstu</b> til þeirrar <b>stærstu</b>.</div><div class="order"><span>0,7</span><span>0,06</span><span>0,25</span><span>1,3</span><span>0,3</span><span>1,04</span></div><div>Röð: ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">7.</span> Pikkaðu á tölurnar frá þeirri <b>minnstu</b> til þeirrar <b>stærstu</b>.</div><div class="order"><span>0,7</span><span>0,047</span><span>0,47</span><span>0,407</span><span>0,074</span></div><div>Röð: ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">8.</span> Hvor talan er stærri?</div><div class="opts"><span>◯ 0,75</span><span>◯ 0,8</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">9.</span> 0,30 og 0,3 eru jafn stórar.</div><div class="opts"><span>◯ Rétt</span><span>◯ Rangt</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">10.</span> 0,08 er stærri en 0,2.</div><div class="opts"><span>◯ Rétt</span><span>◯ Rangt</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">11.</span> Hvaða tala er <b>stærst</b>?</div><div class="opts"><span>◯ 0,199</span><span>◯ 0,2</span><span>◯ 0,029</span><span>◯ 0,19</span></div></div>
+<h2>3. Sætisgildi <small>(bls. 67, 70–71)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Í 342,63 er 3 hundruð, 4 tugir, 2 einingar, 6 tíundu hlutar og 3 hundraðshlutar.</li><li>Sundurliðun: 342,63 = 300 + 40 + 2 + 0,6 + 0,03.</li><li>Aukastafirnir eru lesnir einn í einu: 4,06 = „fjórir komma núll sex“.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">12.</span> Hvert er gildi tölustafsins <b>7</b> í tölunni 35,72?</div><div class="opts"><span>◯ 0,07</span><span>◯ 0,7</span><span>◯ 70</span><span>◯ 7</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">13.</span> Hvert er gildi tölustafsins <b>8</b> í tölunni 4,038?</div><div class="opts"><span>◯ 0,8</span><span>◯ 0,008</span><span>◯ 0,08</span><span>◯ 8</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">14.</span> Skrifaðu sem eina tölu: 200 + 70 + 5 + 0,4 + 0,09</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">15.</span> Skrifaðu töluna með tölustöfum: <i>sextíu og þrír komma núll sjö</i></div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">16.</span> Hvernig er 704,36 sundurliðað?</div><div class="opts"><span>◯ 700 + 40 + 0,3 + 0,06</span><span>◯ 700 + 4 + 0,3 + 0,06</span><span>◯ 700 + 4 + 3 + 0,6</span><span>◯ 70 + 4 + 0,3 + 0,06</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">17.</span> Paraðu saman töluna og hvernig hún er lesin.</div><table class="m"><tr><td>7,05 ___</td><td>a) núll komma sjö fimm</td></tr><tr><td>7,5 ___</td><td>b) sjötíu komma fimm</td></tr><tr><td>70,5 ___</td><td>c) sjö komma fimm</td></tr><tr><td>0,75 ___</td><td>d) sjö komma núll fimm</td></tr></table></div>
+<div class="question"><div class="prompt"><span class="q-num">18.</span> Hvaða tala vantar? 0,38 + ? = 1</div><div>Svar: ______________ </div></div>
+<h2>4. Grömm og kíló <small>(bls. 64–66)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li><b>1 kg = 1000 g</b>. Þrír aukastafir í kílóum eru grömmin: 0,620 kg = 620 g.</li><li>100 g = 0,1 kg · 10 g = 0,01 kg · 1 g = 0,001 kg.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">19.</span> Paraðu saman grömm og kíló sem eru jafn þung.</div><table class="m"><tr><td>500 g ___</td><td>a) 0,005 kg</td></tr><tr><td>50 g ___</td><td>b) 5 kg</td></tr><tr><td>5 g ___</td><td>c) 0,05 kg</td></tr><tr><td>5000 g ___</td><td>d) 0,5 kg</td></tr></table></div>
+<div class="question"><div class="prompt"><span class="q-num">20.</span> 0,480 kg = ? g</div><div>Svar: ______________ g</div></div>
+<div class="question"><div class="prompt"><span class="q-num">21.</span> 65 g = ? kg</div><div>Svar: ______________ kg</div></div>
+<div class="question"><div class="prompt"><span class="q-num">22.</span> 2,75 kg = ? g</div><div>Svar: ______________ g</div></div>
+<div class="question"><div class="prompt"><span class="q-num">23.</span> Ýmir kaupir 0,6 kg af eplum og 0,35 kg af bláberjum. Hve mörg kíló eru það samtals?</div><div>Svar: ______________ kg</div></div>
+<h2>5. Talnamynstur <small>(bls. 68–69)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Finndu hvað gerist á milli talnanna: bætist eitthvað við, er eitthvað dregið frá eða tvöfaldast talan?</li><li>Skrifaðu tölurnar með jafn mörgum aukastöfum, þá sést mynstrið betur: 0,5 – 0,75 → 0,50 – 0,75.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">24.</span> Hvaða tala kemur næst? 0,5 – 0,8 – 1,1 – 1,4 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">25.</span> Hvaða tala kemur næst? 0,08 – 0,16 – 0,24 – 0,32 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">26.</span> Hvaða tala kemur næst? 4,1 – 3,7 – 3,3 – 2,9 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">27.</span> Hvaða tala kemur næst? 0,35 – 0,7 – 1,4 – 2,8 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">28.</span> Hvernig breytist mynstrið 0,3 – 0,45 – 0,6 – 0,75 – 0,9?</div><div class="opts"><span>◯ Tvöfaldast</span><span>◯ Stækkar um 0,3</span><span>◯ Stækkar um 0,1</span><span>◯ Stækkar um 0,15</span></div></div>
+<h2>6. Sinnum og deilt með 10, 100, 1000 <small>(bls. 71, 86)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li><b>· 10</b>: kommunni er ýtt eitt sæti til hægri. <b>· 100</b>: tvö sæti. <b>· 1000</b>: þrjú sæti.</li><li><b>: 10</b>: kommunni er ýtt eitt sæti til vinstri.</li><li>Ef það vantar tölustafi fylla núll upp í: 2,5 · 1000 = 2500 og 0,9 : 10 = 0,09.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">29.</span> 6,3 · 10 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">30.</span> 0,57 · 100 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">31.</span> 3,8 · 1000 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">32.</span> 72 : 10 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">33.</span> 0,6 : 10 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">34.</span> 0,045 varð að 4,5. Með hverju var margfaldað?</div><div class="opts"><span>◯ 45</span><span>◯ 10</span><span>◯ 100</span><span>◯ 1000</span></div></div>
+<h2>7. Samlagning og frádráttur <small>(bls. 72–79)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Skrifaðu <b>kommu undir kommu</b> þegar þú setur dæmið upp.</li><li>Bættu við núllum ef aukastafirnir eru ekki jafn margir: 12,75 + 4,6 → 12,75 + 4,60.</li><li>Heil tala hefur kommu aftast: 15 = 15,0 og 5 = 5,00.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">35.</span> 5,6 + 3,8 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">36.</span> 14,85 + 3,7 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">37.</span> 9,3 − 4,6 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">38.</span> 13 − 5,8 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">39.</span> 5,98 + 0,02 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">40.</span> 8,04 − 0,1 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">41.</span> Í töfraferningnum er summan alltaf <b>7,5</b>: í hverri línu, hverjum dálki og á ská. Hvaða tala á að vera í gula reitnum?<svg class="pic" viewBox="0 0 262 262" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="45.0" y="55.0" text-anchor="middle" font-size="28">1,0</text><rect x="88" y="2" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="131.0" y="55.0" text-anchor="middle" font-size="28">3,5</text><rect x="174" y="2" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="217.0" y="55.0" text-anchor="middle" font-size="28">?</text><rect x="2" y="88" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="45.0" y="141.0" text-anchor="middle" font-size="28">4,5</text><rect x="88" y="88" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="131.0" y="141.0" text-anchor="middle" font-size="28">2,5</text><rect x="174" y="88" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="217.0" y="141.0" text-anchor="middle" font-size="28">0,5</text><rect x="2" y="174" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="45.0" y="227.0" text-anchor="middle" font-size="28">2,0</text><rect x="88" y="174" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="131.0" y="227.0" text-anchor="middle" font-size="28">1,5</text><rect x="174" y="174" width="86" height="86" fill="#fff" stroke="#333" stroke-width="3"/><text x="217.0" y="227.0" text-anchor="middle" font-size="28">4,0</text></svg></div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">42.</span> Haukur hjólar 3,7 km í skólann og svo 2,5 km á körfuboltaæfingu. Hve marga km hjólar hann alls?</div><div>Svar: ______________ km</div></div>
+<div class="question"><div class="prompt"><span class="q-num">43.</span> Ásgeir ætlar að hlaupa 4 km. Hann er búinn með 2,35 km. Hve margir km eru eftir?</div><div>Svar: ______________ km</div></div>
+<h2>8. Margföldun <small>(bls. 80–82)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Reiknaðu eins og kommurnar væru ekki til, og settu svo kommuna inn: 3 · 14 = 42, svo 3 · 1,4 = 4,2.</li><li>Svarið hefur jafn marga aukastafi og tugabrotið í dæminu.</li><li>Athugaðu svarið með því að námunda: 7 · 4,9 er nálægt 7 · 5 = 35.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">44.</span> 4 · 1,3 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">45.</span> 6 · 0,7 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">46.</span> 4 · 1,85 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">47.</span> 5 · 2,8 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">48.</span> Hvaða svar er rétt? 8 · 3,9 = ?</div><div class="opts"><span>◯ 312</span><span>◯ 3,12</span><span>◯ 31,2</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">49.</span> Hvaða svar er rétt? 4 · 7,05 = ?</div><div class="opts"><span>◯ 2,82</span><span>◯ 28,2</span><span>◯ 282</span></div></div>
+<h2>9. Peningar <small>(bls. 83–86)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Í gömlu dæmunum eru krónur með aurum: 2,45 kr. = 2 krónur og 45 aurar.</li><li>Til baka = það sem þú áttir − það sem þú borgaðir.</li><li>Um það bil? Námundaðu fyrst og reiknaðu svo.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">50.</span> Í gömlu dæmi kostar tyggjó 1,85 kr. Grétar kaupir 6 stykki. Hvað borgar hann?</div><div>Svar: ______________ kr.</div></div>
+<div class="question"><div class="prompt"><span class="q-num">51.</span> Haukur á 40 kr. Hann kaupir bók á 23,45 kr. Hvað fær hann til baka?</div><div>Svar: ______________ kr.</div></div>
+<div class="question"><div class="prompt"><span class="q-num">52.</span> 4 karamellur kosta samtals 3,20 kr. Hvað kostar ein karamella?</div><div>Svar: ______________ kr.</div></div>
+<div class="question"><div class="prompt"><span class="q-num">53.</span> Ýmir kaupir þrennt: á 39,90 kr., 20,10 kr. og 59,95 kr. Um það bil hvað kostar þetta samtals?</div><div class="opts"><span>◯ 140 kr.</span><span>◯ 120 kr.</span><span>◯ 1200 kr.</span><span>◯ 100 kr.</span></div></div>
+<h2>10. Námundun <small>(verkefnablöð 6.36–6.37)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Skoðaðu tölustafinn <b>á eftir</b> sætinu sem þú námundar að.</li><li>0, 1, 2, 3 eða 4: niður. 5, 6, 7, 8 eða 9: upp.</li><li>3,47 að næsta tíunda hluta: 7 er á eftir 4, svo upp í 3,5.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">54.</span> Námundaðu 5,86 að næsta tíunda hluta.</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">55.</span> Námundaðu 8,52 að næstu heilu tölu.</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">56.</span> Hvaða tala verður <b>3,7</b> þegar hún er námunduð að næsta tíunda hluta?</div><div class="opts"><span>◯ 3,79</span><span>◯ 3,62</span><span>◯ 3,67</span><span>◯ 3,75</span></div></div>
+<h2>11. Æfðu kaflaprófið <small>(bls. 88–92)</small></h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Sylvía mælti með því að æfa sig á prófa- og æfingasíðunum í kaflanum. Þessi hluti fylgir kaflaprófinu á bls. 88–89 og æfingunum á bls. 90–92, með nýjum tölum.</li><li>Gerðu þennan hluta síðast, eins og alvöru próf. Lestu Mundu!-kassana fyrir ofan ef þú festist.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">57.</span> Hvaða tala á heima við hvert númer?</div><div class="figure"><svg class="dia" viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="110" x2="520" y2="110" stroke="#333" stroke-width="3"/><line x1="40.0" y1="98" x2="40.0" y2="122" stroke="#333" stroke-width="3"/><line x1="49.6" y1="103" x2="49.6" y2="117" stroke="#333" stroke-width="2"/><line x1="59.2" y1="103" x2="59.2" y2="117" stroke="#333" stroke-width="2"/><line x1="68.8" y1="103" x2="68.8" y2="117" stroke="#333" stroke-width="2"/><line x1="78.4" y1="103" x2="78.4" y2="117" stroke="#333" stroke-width="2"/><line x1="88.0" y1="103" x2="88.0" y2="117" stroke="#333" stroke-width="2"/><line x1="97.6" y1="103" x2="97.6" y2="117" stroke="#333" stroke-width="2"/><line x1="107.2" y1="103" x2="107.2" y2="117" stroke="#333" stroke-width="2"/><line x1="116.8" y1="103" x2="116.8" y2="117" stroke="#333" stroke-width="2"/><line x1="126.4" y1="103" x2="126.4" y2="117" stroke="#333" stroke-width="2"/><line x1="136.0" y1="98" x2="136.0" y2="122" stroke="#333" stroke-width="3"/><line x1="145.6" y1="103" x2="145.6" y2="117" stroke="#333" stroke-width="2"/><line x1="155.2" y1="103" x2="155.2" y2="117" stroke="#333" stroke-width="2"/><line x1="164.8" y1="103" x2="164.8" y2="117" stroke="#333" stroke-width="2"/><line x1="174.4" y1="103" x2="174.4" y2="117" stroke="#333" stroke-width="2"/><line x1="184.0" y1="103" x2="184.0" y2="117" stroke="#333" stroke-width="2"/><line x1="193.6" y1="103" x2="193.6" y2="117" stroke="#333" stroke-width="2"/><line x1="203.2" y1="103" x2="203.2" y2="117" stroke="#333" stroke-width="2"/><line x1="212.8" y1="103" x2="212.8" y2="117" stroke="#333" stroke-width="2"/><line x1="222.4" y1="103" x2="222.4" y2="117" stroke="#333" stroke-width="2"/><line x1="232.0" y1="98" x2="232.0" y2="122" stroke="#333" stroke-width="3"/><line x1="241.6" y1="103" x2="241.6" y2="117" stroke="#333" stroke-width="2"/><line x1="251.2" y1="103" x2="251.2" y2="117" stroke="#333" stroke-width="2"/><line x1="260.8" y1="103" x2="260.8" y2="117" stroke="#333" stroke-width="2"/><line x1="270.4" y1="103" x2="270.4" y2="117" stroke="#333" stroke-width="2"/><line x1="280.0" y1="103" x2="280.0" y2="117" stroke="#333" stroke-width="2"/><line x1="289.6" y1="103" x2="289.6" y2="117" stroke="#333" stroke-width="2"/><line x1="299.2" y1="103" x2="299.2" y2="117" stroke="#333" stroke-width="2"/><line x1="308.8" y1="103" x2="308.8" y2="117" stroke="#333" stroke-width="2"/><line x1="318.4" y1="103" x2="318.4" y2="117" stroke="#333" stroke-width="2"/><line x1="328.0" y1="98" x2="328.0" y2="122" stroke="#333" stroke-width="3"/><line x1="337.6" y1="103" x2="337.6" y2="117" stroke="#333" stroke-width="2"/><line x1="347.2" y1="103" x2="347.2" y2="117" stroke="#333" stroke-width="2"/><line x1="356.8" y1="103" x2="356.8" y2="117" stroke="#333" stroke-width="2"/><line x1="366.4" y1="103" x2="366.4" y2="117" stroke="#333" stroke-width="2"/><line x1="376.0" y1="103" x2="376.0" y2="117" stroke="#333" stroke-width="2"/><line x1="385.6" y1="103" x2="385.6" y2="117" stroke="#333" stroke-width="2"/><line x1="395.2" y1="103" x2="395.2" y2="117" stroke="#333" stroke-width="2"/><line x1="404.8" y1="103" x2="404.8" y2="117" stroke="#333" stroke-width="2"/><line x1="414.4" y1="103" x2="414.4" y2="117" stroke="#333" stroke-width="2"/><line x1="424.0" y1="98" x2="424.0" y2="122" stroke="#333" stroke-width="3"/><line x1="433.6" y1="103" x2="433.6" y2="117" stroke="#333" stroke-width="2"/><line x1="443.2" y1="103" x2="443.2" y2="117" stroke="#333" stroke-width="2"/><line x1="452.8" y1="103" x2="452.8" y2="117" stroke="#333" stroke-width="2"/><line x1="462.4" y1="103" x2="462.4" y2="117" stroke="#333" stroke-width="2"/><line x1="472.0" y1="103" x2="472.0" y2="117" stroke="#333" stroke-width="2"/><line x1="481.6" y1="103" x2="481.6" y2="117" stroke="#333" stroke-width="2"/><line x1="491.2" y1="103" x2="491.2" y2="117" stroke="#333" stroke-width="2"/><line x1="500.8" y1="103" x2="500.8" y2="117" stroke="#333" stroke-width="2"/><line x1="510.4" y1="103" x2="510.4" y2="117" stroke="#333" stroke-width="2"/><line x1="520.0" y1="98" x2="520.0" y2="122" stroke="#333" stroke-width="3"/><text x="40.0" y="148" text-anchor="middle" font-size="20">0</text><text x="136.0" y="148" text-anchor="middle" font-size="20">0,1</text><text x="232.0" y="148" text-anchor="middle" font-size="20">0,2</text><text x="328.0" y="148" text-anchor="middle" font-size="20">0,3</text><text x="424.0" y="148" text-anchor="middle" font-size="20">0,4</text><text x="520.0" y="148" text-anchor="middle" font-size="20">0,5</text><g class="mk" data-n="1"><line class="ld" x1="174.4" y1="100" x2="174.4" y2="70" stroke-width="2"/><circle class="bub" cx="174.4" cy="52" r="18" stroke-width="2.5"/><text x="174.4" y="59" text-anchor="middle" font-size="20">1</text></g><g class="mk" data-n="2"><line class="ld" x1="260.8" y1="100" x2="260.8" y2="70" stroke-width="2"/><circle class="bub" cx="260.8" cy="52" r="18" stroke-width="2.5"/><text x="260.8" y="59" text-anchor="middle" font-size="20">2</text></g><g class="mk" data-n="3"><line class="ld" x1="414.4" y1="100" x2="414.4" y2="70" stroke-width="2"/><circle class="bub" cx="414.4" cy="52" r="18" stroke-width="2.5"/><text x="414.4" y="59" text-anchor="middle" font-size="20">3</text></g><g class="mk" data-n="4"><line class="ld" x1="481.6" y1="100" x2="481.6" y2="70" stroke-width="2"/><circle class="bub" cx="481.6" cy="52" r="18" stroke-width="2.5"/><text x="481.6" y="59" text-anchor="middle" font-size="20">4</text></g></svg></div><div>Veldu úr: 0,23 · 0,46 · 3,9 · 0,023 · 0,39 · 0,64 · 0,14</div><div>1 = ______ &nbsp; 2 = ______ &nbsp; 3 = ______ &nbsp; 4 = ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">58.</span> Raðaðu frá þeirri <b>minnstu</b> til þeirrar <b>stærstu</b>.</div><div class="order"><span>0,6</span><span>1,7</span><span>0,8</span><span>0,1</span><span>0,4</span><span>1,2</span><span>1,5</span></div><div>Röð: ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">59.</span> Raðaðu frá þeirri <b>minnstu</b> til þeirrar <b>stærstu</b>.</div><div class="order"><span>0,07</span><span>0,08</span><span>0,15</span><span>0,03</span><span>0,04</span><span>0,11</span><span>0,1</span></div><div>Röð: ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______ &lt; ______</div></div>
+<div class="question"><div class="prompt"><span class="q-num">60.</span> Hvaða tala kemur næst? 0,3 – 0,65 – 1,0 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">61.</span> Hvaða tala kemur næst? 0,016 – 0,022 – 0,028 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">62.</span> Hvaða tala kemur næst? 0,012 – 0,014 – 0,018 – 0,024 – ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">63.</span> Hvaða tala vantar? 0,04 – ? – 0,22 – 0,31</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">64.</span> Hvaða tala vantar? 1,6 – 0,8 – ? – 0,2</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">65.</span> Skrifaðu með tölustöfum: <i>sjö hundruð og níu komma þrír</i></div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">66.</span> Skrifaðu sem eina tölu: 4000 + 600 + 0,8 + 0,005</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">67.</span> Skrifaðu töluna: 7 hundruð, 4 tugir, 2 einingar, 5 tíundu hlutar og 6 hundraðshlutar</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">68.</span> Hvernig er 8027,306 sundurliðað?</div><div class="opts"><span>◯ 800 + 20 + 7 + 0,3 + 0,006</span><span>◯ 8000 + 200 + 7 + 0,3 + 0,006</span><span>◯ 8000 + 20 + 7 + 0,3 + 0,006</span><span>◯ 8000 + 20 + 7 + 0,3 + 0,06</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">69.</span> 6,8 + 5,7 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">70.</span> 358,6 + 74,8 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">71.</span> 42,3 − 17,8 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">72.</span> 30 − 8,6 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">73.</span> 509,9 + 0,1 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">74.</span> 6200,7 − 0,1 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">75.</span> Grétar kaupir 3 bækur á 14,60 kr. stykkið og borgar með 50 kr. Hvað fær hann til baka?</div><div>Svar: ______________ kr.</div></div>
+<div class="question"><div class="prompt"><span class="q-num">76.</span> 9 · 0,4 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">77.</span> 6 · 5,7 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">78.</span> 4 · 9,3 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">79.</span> 2,73 · 100 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">80.</span> 4,08 · 100 = ?</div><div>Svar: ______________ </div></div>
+<div class="question"><div class="prompt"><span class="q-num">81.</span> Hvaða svar er rétt? 7 · 4,98 = ?</div><div class="opts"><span>◯ 3,486</span><span>◯ 34,86</span><span>◯ 348,6</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">82.</span> Hvert er gildi tölustafsins <b>3</b> í tölunni 712,03?</div><div class="opts"><span>◯ 0,003</span><span>◯ 0,03</span><span>◯ 3</span><span>◯ 0,3</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">83.</span> Hvernig er 305,047 lesið?</div><div class="opts"><span>◯ Þrjú hundruð og fimmtíu komma núll fjórir sjö</span><span>◯ Þrjú hundruð og fimm komma núll fjórir sjö</span><span>◯ Þrjú hundruð og fimm komma fjörutíu og sjö</span><span>◯ Þrjátíu og fimm komma núll fjórir sjö</span></div></div>
+
+<section class="solutions"><h2>Lausnir</h2><h3>1. Tugabrot á talnalínu</h3><ol start='1'>
+<li>1 = 0,3, 2 = 0,7, 3 = 0,8</li>
+<li>1 = 0,61, 2 = 0,64, 3 = 0,68</li>
+<li>1 = 0,033, 2 = 0,036, 3 = 0,038</li>
+<li>0,75</li>
+<li>0,37</li>
+</ol>
+<h3>2. Stærra eða minna?</h3><ol start='6'>
+<li>0,06 &lt; 0,25 &lt; 0,3 &lt; 0,7 &lt; 1,04 &lt; 1,3</li>
+<li>0,047 &lt; 0,074 &lt; 0,407 &lt; 0,47 &lt; 0,7</li>
+<li>0,8</li>
+<li>Rétt</li>
+<li>Rangt</li>
+<li>0,2</li>
+</ol>
+<h3>3. Sætisgildi</h3><ol start='12'>
+<li>0,7</li>
+<li>0,008</li>
+<li>275,49</li>
+<li>63,07</li>
+<li>700 + 4 + 0,3 + 0,06</li>
+<li>7,05 – sjö komma núll fimm, 7,5 – sjö komma fimm, 70,5 – sjötíu komma fimm, 0,75 – núll komma sjö fimm</li>
+<li>0,62</li>
+</ol>
+<h3>4. Grömm og kíló</h3><ol start='19'>
+<li>500 g – 0,5 kg, 50 g – 0,05 kg, 5 g – 0,005 kg, 5000 g – 5 kg</li>
+<li>480 g</li>
+<li>0,065 kg</li>
+<li>2750 g</li>
+<li>0,95 kg</li>
+</ol>
+<h3>5. Talnamynstur</h3><ol start='24'>
+<li>1,7</li>
+<li>0,40</li>
+<li>2,5</li>
+<li>5,6</li>
+<li>Stækkar um 0,15</li>
+</ol>
+<h3>6. Sinnum og deilt með 10, 100, 1000</h3><ol start='29'>
+<li>63</li>
+<li>57</li>
+<li>3800</li>
+<li>7,2</li>
+<li>0,06</li>
+<li>100</li>
+</ol>
+<h3>7. Samlagning og frádráttur</h3><ol start='35'>
+<li>9,4</li>
+<li>18,55</li>
+<li>4,7</li>
+<li>7,2</li>
+<li>6</li>
+<li>7,94</li>
+<li>3,0</li>
+<li>6,2 km</li>
+<li>1,65 km</li>
+</ol>
+<h3>8. Margföldun</h3><ol start='44'>
+<li>5,2</li>
+<li>4,2</li>
+<li>7,4</li>
+<li>14</li>
+<li>31,2</li>
+<li>28,2</li>
+</ol>
+<h3>9. Peningar</h3><ol start='50'>
+<li>11,10 kr.</li>
+<li>16,55 kr.</li>
+<li>0,80 kr.</li>
+<li>120 kr.</li>
+</ol>
+<h3>10. Námundun</h3><ol start='54'>
+<li>5,9</li>
+<li>9</li>
+<li>3,67</li>
+</ol>
+<h3>11. Æfðu kaflaprófið</h3><ol start='57'>
+<li>1 = 0,14, 2 = 0,23, 3 = 0,39, 4 = 0,46</li>
+<li>0,1 &lt; 0,4 &lt; 0,6 &lt; 0,8 &lt; 1,2 &lt; 1,5 &lt; 1,7</li>
+<li>0,03 &lt; 0,04 &lt; 0,07 &lt; 0,08 &lt; 0,1 &lt; 0,11 &lt; 0,15</li>
+<li>1,35</li>
+<li>0,034</li>
+<li>0,032</li>
+<li>0,13</li>
+<li>0,4</li>
+<li>709,3</li>
+<li>4600,805</li>
+<li>742,56</li>
+<li>8000 + 20 + 7 + 0,3 + 0,006</li>
+<li>12,5</li>
+<li>433,4</li>
+<li>24,5</li>
+<li>21,4</li>
+<li>510</li>
+<li>6200,6</li>
+<li>6,20 kr.</li>
+<li>3,6</li>
+<li>34,2</li>
+<li>37,2</li>
+<li>273</li>
+<li>408</li>
+<li>34,86</li>
+<li>0,03</li>
+<li>Þrjú hundruð og fimm komma núll fjórir sjö</li>
+</ol></section>
+
+</body>
+</html>
