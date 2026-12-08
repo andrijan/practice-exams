@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<title>Norðurlönd – heildarpróf</title>
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --rule: #000;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+  body {
+    max-width: 170mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+  h1 {
+    text-align: center;
+    font-size: 18pt;
+    margin: 0 0 0.3rem;
+    font-weight: 700;
+  }
+  .subtitle {
+    text-align: center;
+    font-style: italic;
+    margin: 0 0 1.5rem;
+    font-size: 11pt;
+  }
+  h2 {
+    font-size: 14pt;
+    margin: 1.4rem 0 0.6rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1.5px solid var(--rule);
+  }
+  h3 {
+    font-size: 12pt;
+    margin: 1rem 0 0.4rem;
+    font-style: italic;
+  }
+  .question {
+    margin: 0.8rem 0;
+    padding: 0.4rem 0 0.4rem 0.6rem;
+    border-left: 1.5px solid var(--rule);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .q-num { font-weight: 700; margin-right: 0.3rem; }
+  .prompt { margin-bottom: 0.4rem; }
+  .subq { margin: 0.3rem 0 0.3rem 1.2rem; }
+  .subq-label { font-weight: 700; margin-right: 0.3rem; }
+  .figure {
+    margin: 0.4rem 0 0.6rem;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure svg {
+    max-width: 360px;
+    width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+  .figure svg text {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 11pt;
+    fill: #000;
+  }
+  .figure svg .stroke { fill: none; stroke: #000; stroke-width: 1.2; stroke-linejoin: round; }
+  .figure svg .dashed { fill: none; stroke: #000; stroke-width: 1; stroke-dasharray: 3 2; }
+  .figure svg .fill-light { fill: #f0f0f0; stroke: #000; stroke-width: 1.2; }
+  .figure svg .arc { fill: none; stroke: #000; stroke-width: 1.5; }
+  .figure svg .red { fill: #000; }
+  .figure svg .pt { fill: #000; }
+
+  .note { font-style: italic; font-size: 10.5pt; }
+  hr { border: none; border-top: 1px solid var(--rule); margin: 1.2rem 0; }
+
+  .answerline {
+    margin-top: 0.6rem;
+    border-top: 1px dotted #000;
+    padding-top: 0.4rem;
+    font-size: 11pt;
+  }
+  .answerline-blank {
+    margin-top: 0.4rem;
+    border-bottom: 1px solid #000;
+    height: 1.2rem;
+  }
+
+  .solutions {
+    page-break-before: always;
+    break-before: page;
+  }
+  .solutions h2 {
+    text-align: center;
+    margin-top: 0;
+    font-size: 16pt;
+  }
+  .solutions ol { padding-left: 1.4rem; }
+  .solutions li {
+    margin: 0.3rem 0;
+    page-break-inside: avoid;
+  }
+  .solutions .working {
+    color: #000;
+    font-size: 10.5pt;
+    font-style: italic;
+    margin-left: 0.4rem;
+  }
+
+  /* hide anything explicitly marked as on-screen-only */
+  .screen-only { display: none !important; }
+
+  @media screen {
+    body {
+      max-width: 800px;
+      padding: 2rem 1rem 4rem;
+      background: #fafaf7;
+    }
+  }
+</style>
+</head>
+<body>
+<a id="back-to-list" href="../index.html" style="display:inline-block;margin:10px 0 0 12px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #ccc;color:#c8102e;font:600 15px -apple-system,'Helvetica Neue',Arial,sans-serif;text-decoration:none;position:relative;z-index:50">← Öll prófin</a><style>@media print{#back-to-list{display:none!important}}</style>
+
+<h1>Norðurlönd – heildarpróf</h1>
+<p class="subtitle">Æfing fyrir heildarprófið um Norðurlöndin mánudaginn 14. desember · gátlisti kennarans og bókin Norðurlönd</p>
+
+<p class="note">Nafn: ______________________________</p>
+
+<style>
+  .opts span { display: inline-block; margin: .15rem 1.2rem .15rem 0; }
+  table.m { border-collapse: collapse; width: 100%; } table.m td { padding: .25rem .4rem; vertical-align: top; }
+  table.bins { border-collapse: collapse; width: 100%; margin-top: .3rem; }
+  table.bins th, table.bins td { border: 1px solid #000; padding: .3rem; height: 3rem; vertical-align: top; }
+  .flagbox { border: 1px solid #000; width: 220px; height: 160px; margin: .3rem 0; }
+  .mundu { border: 1px dashed #000; padding: .3rem .6rem; margin: .4rem 0 .6rem; font-size: 10.5pt; }
+  .mundu ul { margin: .2rem 0; padding-left: 1.1rem; }
+</style>
+<h2>1. Löndin og höfuðborgirnar</h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Á gátlistanum: öll Norðurlöndin og höfuðborgir þeirra.</li><li>Ísland – Reykjavík · Noregur – Osló · Svíþjóð – Stokkhólmur · Danmörk – Kaupmannahöfn · Finnland – Helsinki.</li><li>Aukalega: Færeyjar – Þórshöfn · Grænland – Nuuk · Álandseyjar – Maríuhöfn.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">1.</span> Paraðu saman landið og höfuðborgina.</div><table class="m"><tr><td>Ísland ___</td><td>a) Stokkhólmur</td></tr><tr><td>Noregur ___</td><td>b) Reykjavík</td></tr><tr><td>Svíþjóð ___</td><td>c) Osló</td></tr><tr><td>Danmörk ___</td><td>d) Kaupmannahöfn</td></tr><tr><td>Finnland ___</td><td>e) Helsinki</td></tr></table></div>
+<div class="question"><div class="prompt"><span class="q-num">2.</span> Hver er höfuðborg <b>Finnland</b>?</div><div>______________________</div></div>
+<div class="question"><div class="prompt"><span class="q-num">3.</span> Hver er höfuðborg <b>Noregur</b>?</div><div>______________________</div></div>
+<div class="question"><div class="prompt"><span class="q-num">4.</span> Hver er höfuðborg <b>Danmörk</b>?</div><div>______________________</div></div>
+<div class="question"><div class="prompt"><span class="q-num">5.</span> Hver er höfuðborg <b>Ísland</b>?</div><div>______________________</div></div>
+<div class="question"><div class="prompt"><span class="q-num">6.</span> Hver er höfuðborg <b>Svíþjóð</b>?</div><div>______________________</div></div>
+<div class="question"><div class="prompt"><span class="q-num">7.</span> Aukaspurning: paraðu saman landið og höfuðborgina.</div><table class="m"><tr><td>Færeyjar ___</td><td>a) Maríuhöfn</td></tr><tr><td>Grænland ___</td><td>b) Þórshöfn</td></tr><tr><td>Álandseyjar ___</td><td>c) Nuuk</td></tr></table></div>
+<h2>2. Fánarnir</h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Þú átt að geta teiknað og litað alla fánana.</li><li>Allir eru með kross. Ísland: blár með hvítum og rauðum krossi. Noregur: rauður með hvítum og bláum krossi.</li><li>Svíþjóð: blár með gulum krossi. Danmörk: rauður með hvítum krossi. Finnland: hvítur með bláum krossi.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">8.</span> Teiknaðu og litaðu fána <b>Ísland</b>.</div><div class="flagbox"></div></div>
+<div class="question"><div class="prompt"><span class="q-num">9.</span> Teiknaðu og litaðu fána <b>Noregur</b>.</div><div class="flagbox"></div></div>
+<div class="question"><div class="prompt"><span class="q-num">10.</span> Teiknaðu og litaðu fána <b>Svíþjóð</b>.</div><div class="flagbox"></div></div>
+<div class="question"><div class="prompt"><span class="q-num">11.</span> Teiknaðu og litaðu fána <b>Danmörk</b>.</div><div class="flagbox"></div></div>
+<div class="question"><div class="prompt"><span class="q-num">12.</span> Teiknaðu og litaðu fána <b>Finnland</b>.</div><div class="flagbox"></div></div>
+<div class="question"><div class="prompt"><span class="q-num">13.</span> Hvað eiga allir fánar Norðurlandanna sameiginlegt?</div><div>______________________</div></div>
+<h2>3. Hugtökin</h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Átta hugtök á gátlistanum: landamæri (bls. 29), auðlind (19), landshættir (11), þingbundin konungsstjórn og lýðveldi (24), meginlandsloftslag og úthafsloftslag (16) og Golfstraumurinn (16).</li><li>Bleiku kassarnir í bókinni skýra hugtökin. Lestu þá vel.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">14.</span> Hvað er <b>landamæri</b>?</div><div class="opts"><span>◯ Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi</span><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span><span>◯ Línan þar sem eitt land endar og næsta land byrjar</span><span>◯ Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">15.</span> Hvað er <b>auðlind</b>?</div><div class="opts"><span>◯ Línan þar sem eitt land endar og næsta land byrjar</span><span>◯ Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum</span><span>◯ Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti</span><span>◯ Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">16.</span> Hvað er <b>landshættir</b>?</div><div class="opts"><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span><span>◯ Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum</span><span>◯ Hvernig landið er í laginu, til dæmis fjöll, láglendi, vötn, skógar og eyjar</span><span>◯ Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">17.</span> Hvað er <b>þingbundin konungsstjórn</b>?</div><div class="opts"><span>◯ Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum</span><span>◯ Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti</span><span>◯ Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi</span><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">18.</span> Hvað er <b>lýðveldi</b>?</div><div class="opts"><span>◯ Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum</span><span>◯ Línan þar sem eitt land endar og næsta land byrjar</span><span>◯ Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi</span><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">19.</span> Hvað er <b>meginlandsloftslag</b>?</div><div class="opts"><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span><span>◯ Hlýr hafstraumur sem á upptök í Karíbahafi</span><span>◯ Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</span><span>◯ Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">20.</span> Hvað er <b>úthafsloftslag</b>?</div><div class="opts"><span>◯ Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi</span><span>◯ Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti</span><span>◯ Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</span><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">21.</span> Hvað er <b>Golfstraumurinn</b>?</div><div class="opts"><span>◯ Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</span><span>◯ Mikill munur á hita sumars og vetrar og dags og nætur</span><span>◯ Hlýr hafstraumur sem á upptök í Karíbahafi</span><span>◯ Línan þar sem eitt land endar og næsta land byrjar</span></div></div>
+<h2>4. Úr bókinni</h2>
+<div class="mundu"><b>Mundu!</b><ul><li>Lýðveldi: Finnland og Ísland. Þingbundin konungsstjórn: Svíþjóð, Noregur og Danmörk.</li><li>Golfstraumurinn kemur úr Karíbahafi og hlýjar Íslandi, Færeyjum og Noregi.</li><li>Noregur á landamæri að Rússlandi, Finnlandi og Svíþjóð.</li></ul></div>
+<div class="question"><div class="prompt"><span class="q-num">22.</span> Hvaða stjórnarfar er í löndunum?</div><div>Noregur · Svíþjóð · Danmörk · Ísland · Finnland</div><table class='bins'><tr><th>Lýðveldi</th><th>Þingbundin konungsstjórn</th></tr><tr><td></td><td></td></tr></table></div>
+<div class="question"><div class="prompt"><span class="q-num">23.</span> Hvort loftslagið er verið að lýsa?</div><div>Mildir vetur · Mikill munur á sumri og vetri · Svöl sumur · Mikil úrkoma · Óstöðugt veðurfar · Mikill munur á degi og nóttu</div><table class='bins'><tr><th>Meginlandsloftslag</th><th>Úthafsloftslag</th></tr><tr><td></td><td></td></tr></table></div>
+<div class="question"><div class="prompt"><span class="q-num">24.</span> Hvar á Golfstraumurinn upptök?</div><div class="opts"><span>◯ Í Norðursjó</span><span>◯ Í Eystrasalti</span><span>◯ Í Karíbahafi</span><span>◯ Við Grænland</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">25.</span> Hvaða áhrif hefur Golfstraumurinn á Ísland, Færeyjar og Noreg?</div><div class="opts"><span>◯ Hann hlýjar loftslaginu</span><span>◯ Hann gerir landið þurrara</span><span>◯ Hann býr til jökla</span><span>◯ Hann kælir loftslagið</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">26.</span> Hvaða land á <b>ekki</b> landamæri að Noregi?</div><div class="opts"><span>◯ Finnland</span><span>◯ Danmörk</span><span>◯ Rússland</span><span>◯ Svíþjóð</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">27.</span> Hvar er að finna miklar olíu- og gaslindir?</div><div class="opts"><span>◯ Á Íslandi</span><span>◯ Á Álandseyjum</span><span>◯ Í Finnlandi</span><span>◯ Úti fyrir ströndum Danmerkur og Noregs</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">28.</span> Hvað var á Norðurlöndunum undir lok síðustu ísaldar?</div><div class="opts"><span>◯ Ekkert nema sjór</span><span>◯ Hitabeltisskógur</span><span>◯ Þykkur jökull yfir öllum löndunum</span><span>◯ Eyðimörk</span></div></div>
+<div class="question"><div class="prompt"><span class="q-num">29.</span> Hver er höfuðborg Noregs?</div><div class="opts"><span>◯ Helsinki</span><span>◯ Stokkhólmur</span><span>◯ Bergen</span><span>◯ Osló</span></div></div>
+
+<section class="solutions"><h2>Lausnir</h2><h3>1. Löndin og höfuðborgirnar</h3><ol start='1'>
+<li>Ísland – b) Reykjavík, Noregur – c) Osló, Svíþjóð – a) Stokkhólmur, Danmörk – d) Kaupmannahöfn, Finnland – e) Helsinki</li>
+<li>Helsinki</li>
+<li>Osló</li>
+<li>Kaupmannahöfn</li>
+<li>Reykjavík</li>
+<li>Stokkhólmur</li>
+<li>Færeyjar – b) Þórshöfn, Grænland – c) Nuuk, Álandseyjar – a) Maríuhöfn</li>
+</ol>
+<h3>2. Fánarnir</h3><ol start='8'>
+<li>Fáni Ísland: blár með hvítum krossi og rauðum krossi inni í honum.</li>
+<li>Fáni Noregur: rauður með hvítum krossi og bláum krossi inni í honum.</li>
+<li>Fáni Svíþjóð: blár með gulum krossi.</li>
+<li>Fáni Danmörk: rauður með hvítum krossi.</li>
+<li>Fáni Finnland: hvítur með bláum krossi.</li>
+<li>Allir eru með kross.</li>
+</ol>
+<h3>3. Hugtökin</h3><ol start='14'>
+<li>Línan þar sem eitt land endar og næsta land byrjar</li>
+<li>Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti</li>
+<li>Hvernig landið er í laginu, til dæmis fjöll, láglendi, vötn, skógar og eyjar</li>
+<li>Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi</li>
+<li>Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum</li>
+<li>Mikill munur á hita sumars og vetrar og dags og nætur</li>
+<li>Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt</li>
+<li>Hlýr hafstraumur sem á upptök í Karíbahafi</li>
+</ol>
+<h3>4. Úr bókinni</h3><ol start='22'>
+<li>Lýðveldi: Finnland, Ísland | Þingbundin konungsstjórn: Svíþjóð, Noregur, Danmörk</li>
+<li>Meginlandsloftslag: Mikill munur á sumri og vetri, Mikill munur á degi og nóttu | Úthafsloftslag: Svöl sumur, Mildir vetur, Mikil úrkoma, Óstöðugt veðurfar</li>
+<li>Í Karíbahafi</li>
+<li>Hann hlýjar loftslaginu</li>
+<li>Danmörk</li>
+<li>Úti fyrir ströndum Danmerkur og Noregs</li>
+<li>Þykkur jökull yfir öllum löndunum</li>
+<li>Osló</li>
+</ol></section>
+
+</body>
+</html>

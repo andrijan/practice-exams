@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norðurlönd – heildarpróf</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #fff; --ink: #222; --muted: #666; --line: #e2ddd2;
+    --good: #2e9e5b; --good-bg: #e3f6ea; --bad: #d64545; --bad-bg: #fde8e8;
+    --pick: #2f6fd6; --pick-bg: #e6efff; --note: #fff6d6; --note-line: #f0d77a;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 19px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 80px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 860px; margin: 0 auto; padding: 10px 16px 8px; }
+  .score { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .bar { flex: 1; height: 14px; background: #e6e1d6; border-radius: 7px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+  .stars { display: inline-flex; align-items: center; gap: 4px; color: #c98a00; white-space: nowrap; }
+  .stars svg { width: 22px; height: 22px; fill: #f5b301; }
+  nav.secs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; }
+  nav.secs a { flex: none; font-size: 14px; padding: 5px 10px; border-radius: 999px; background: #fff;
+               border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  nav.secs a.done { background: var(--good-bg); border-color: var(--good); }
+  h1 { font-size: 30px; margin: 22px 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 8px; }
+  .how { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 14px 0; }
+  .how b { color: var(--pick); }
+  section.sec { margin-top: 34px; scroll-margin-top: 110px; }
+  .sec-head { display: flex; align-items: center; gap: 12px; color: #fff; border-radius: 14px 14px 0 0;
+              padding: 12px 16px; }
+  .sec-head h2 { margin: 0; font-size: 24px; }
+  .sec-head .pg { margin-left: auto; font-size: 15px; opacity: .9; }
+  .sec-head .pg a { color: #fff; }
+  .mundu { background: var(--note); border: 2px solid var(--note-line); border-top: 0; border-radius: 0 0 14px 14px;
+           padding: 10px 16px 12px; }
+  .mundu h3 { margin: 0 0 4px; font-size: 18px; }
+  .mundu ul { margin: 0; padding-left: 22px; }
+  .mundu li { margin: 3px 0; }
+  .task { background: var(--card); border-radius: 14px; margin: 16px 0; padding: 14px 16px 16px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.08); border-left: 6px solid #ccc; }
+  .task.ok { border-left-color: var(--good); }
+  .task.meh { border-left-color: #e0a800; }
+  .t-head { display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+  .t-head .hint { margin-left: auto; }
+  .q { font-size: 21px; font-weight: 600; margin: 2px 0 12px; }
+  .opts { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .opts.two { grid-template-columns: 1fr 1fr; } }
+  button.opt, button.chip, button.slot, .bin, button.side {
+    font: inherit; color: inherit; background: #fff; border: 2px solid #cfc8b8; border-radius: 12px;
+    padding: 12px 14px; min-height: 52px; text-align: left; cursor: pointer; touch-action: manipulation; }
+  button.opt:active, button.chip:active { transform: scale(.98); }
+  .tf { display: flex; gap: 12px; }
+  .tf button { flex: 1; text-align: center; font-weight: 700; font-size: 22px; }
+  .picked { border-color: var(--pick) !important; background: var(--pick-bg) !important; box-shadow: 0 0 0 3px #b9d0fb; }
+  .good { border-color: var(--good) !important; background: var(--good-bg) !important; }
+  .bad { border-color: var(--bad) !important; background: var(--bad-bg) !important; animation: shake .35s; }
+  .gone { opacity: .35; pointer-events: none; }
+  @keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px #ffd54a; } }
+  .pulse { animation: pulse .6s 3; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .bank button.chip { min-height: 46px; padding: 8px 14px; border-radius: 999px; }
+  .figure { text-align: center; }
+  svg.dia { width: 100%; max-width: 560px; height: auto; background: #fff; border-radius: 10px; }
+  svg.dia .bub { fill: #fff; stroke: #333; cursor: pointer; }
+  svg.dia text { font-weight: 800; fill: #222; pointer-events: none; font-family: inherit; }
+  svg.dia .ld { stroke: #333; }
+  svg.dia .dot { fill: #333; }
+  svg.dia .mk.on .bub { fill: #cfe0ff; stroke: var(--pick); }
+  svg.dia .mk.ok .bub { fill: #7fd39b; stroke: var(--good); }
+  svg.dia .mk.no .bub { fill: #f6a5a5; stroke: var(--bad); }
+  .slots { display: grid; gap: 8px; margin-top: 10px; }
+  @media (min-width: 640px) { .slots { grid-template-columns: 1fr 1fr; } }
+  button.slot { display: flex; gap: 10px; align-items: center; padding: 8px 12px; }
+  button.slot .n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #333;
+                   display: grid; place-items: center; font-weight: 800; }
+  button.slot .w { color: var(--muted); }
+  button.slot.good .w { color: var(--ink); font-weight: 700; }
+  .match { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+  .match .col { display: grid; gap: 10px; align-content: start; }
+  button.side { width: 100%; }
+  .bins { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 6px; }
+  .bin { cursor: pointer; min-height: 110px; background: #faf8f3; border-style: dashed; }
+  .bin h4 { margin: 0 0 6px; font-size: 17px; }
+  .bin .in { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bin .in span { background: var(--good-bg); border: 1px solid var(--good); border-radius: 999px; padding: 2px 10px; font-size: 16px; }
+  ol.seq { margin: 8px 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: s; }
+  ol.seq li { counter-increment: s; border: 2px dashed #cfc8b8; border-radius: 12px; padding: 8px 12px; min-height: 46px; color: var(--muted); }
+  ol.seq li::before { content: counter(s) ". "; font-weight: 800; color: var(--ink); }
+  ol.seq li.good { border-style: solid; color: var(--ink); font-weight: 600; }
+  .typ { display: flex; gap: 10px; }
+  .typ input { flex: 1; min-width: 0; font: inherit; font-size: 22px; padding: 10px 14px; border: 2px solid #cfc8b8;
+               border-radius: 12px; background: #fff; color: var(--ink); }
+  .typ input:focus { outline: none; border-color: var(--pick); }
+  .typ button.go { flex: none; text-align: center; font-weight: 700; }
+  .fr { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .fr .stack { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+  .fr .stack i { display: block; width: 84px; height: 3px; background: var(--ink); border-radius: 2px; }
+  .fr input { width: 84px; text-align: center; font: inherit; font-size: 24px; font-weight: 700; padding: 6px;
+              border: 2px solid #cfc8b8; border-radius: 10px; background: #fff; color: var(--ink); }
+  .fr input:focus { outline: none; border-color: var(--pick); }
+  .fr input.wide { width: 120px; }
+  .fr button.go { text-align: center; font-weight: 700; }
+  .q svg.pic { display: block; margin: 10px auto 2px; width: 100%; max-width: 250px; height: auto; }
+  .q svg.pic.wide { max-width: 560px; }
+  .q svg.pic text { font-weight: 800; font-family: inherit; }
+  .clue { margin-top: 10px; font-size: 22px; letter-spacing: .08em; font-family: ui-monospace, Menlo, monospace; }
+  .fb { margin-top: 12px; font-size: 17px; display: none; padding: 10px 12px; border-radius: 10px; }
+  .fb.show { display: block; }
+  .fb.yes { background: var(--good-bg); }
+  .fb.try { background: var(--bad-bg); }
+  .fb a { color: var(--pick); }
+  .end { background: #fff; border-radius: 14px; padding: 18px; margin-top: 30px; text-align: center; }
+  .end .big { font-size: 26px; font-weight: 800; }
+  .end button { font: inherit; font-weight: 700; padding: 12px 18px; margin: 8px; border-radius: 12px; border: 0;
+                background: var(--pick); color: #fff; cursor: pointer; }
+  .end button.alt { background: #888; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<a id="back-to-list" href="../index.html" style="display:inline-block;margin:10px 0 0 12px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #ccc;color:#c8102e;font:600 15px -apple-system,'Helvetica Neue',Arial,sans-serif;text-decoration:none;position:relative;z-index:50">← Öll prófin</a><style>@media print{#back-to-list{display:none!important}}</style>
+<header class="top"><div class="top-in">
+  <div class="score"><span id="prog">0 / 0</span><div class="bar"><i id="barfill"></i></div>
+    <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7-6.3-3.8L5.7 21l1.6-7L2 9.6 9 9z"/></svg><span id="stars">0</span></span></div>
+  <nav class="secs" id="nav"></nav>
+</div></header>
+<div class="wrap">
+  <h1>Norðurlönd – heildarpróf</h1>
+  <p class="subtitle">Æfing fyrir heildarprófið um Norðurlöndin mánudaginn 14. desember · gátlisti kennarans og bókin Norðurlönd</p>
+  <div class="how">Lestu fyrst gula <b>Mundu!</b>-kassann í hverjum kafla. Svo pikkarðu á svörin.
+    Þegar þú átt að skrifa, skrifarðu svarið og ýtir á <b>Athuga</b>. Ef það er rangt færðu vísbendingu.
+    Þú færð <b>stjörnu</b> fyrir hvert verkefni sem þú klárar án villu.</div>
+  <div id="app"></div>
+  <div class="end" id="end"></div>
+  <footer>Byggt á gátlista kennarans og bókinni Norðurlönd eftir Kristínu Snæland (Menntamálastofnun)</footer>
+</div>
+<script>
+const DATA = {"sections": [{"title": "Löndin og höfuðborgirnar", "pages": "10–31", "color": "#2f6fd6", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/12/", "items": [{"t": "match", "q": "Paraðu saman landið og höfuðborgina.", "pairs": [["Ísland", "Reykjavík"], ["Noregur", "Osló"], ["Svíþjóð", "Stokkhólmur"], ["Danmörk", "Kaupmannahöfn"], ["Finnland", "Helsinki"]], "why": ""}, {"t": "type", "q": "Hver er höfuðborg <b>Finnland<\/b>?", "a": ["Helsinki", "Helsingfors"], "why": "Höfuðborg Finnland er <b>Helsinki<\/b>."}, {"t": "type", "q": "Hver er höfuðborg <b>Noregur<\/b>?", "a": ["Osló", "Oslo"], "why": "Höfuðborg Noregur er <b>Osló<\/b>."}, {"t": "type", "q": "Hver er höfuðborg <b>Danmörk<\/b>?", "a": ["Kaupmannahöfn", "Kaupmannahofn"], "why": "Höfuðborg Danmörk er <b>Kaupmannahöfn<\/b>."}, {"t": "type", "q": "Hver er höfuðborg <b>Ísland<\/b>?", "a": ["Reykjavík", "Reykjavik"], "why": "Höfuðborg Ísland er <b>Reykjavík<\/b>."}, {"t": "type", "q": "Hver er höfuðborg <b>Svíþjóð<\/b>?", "a": ["Stokkhólmur", "Stockholm", "Stokkholmur"], "why": "Höfuðborg Svíþjóð er <b>Stokkhólmur<\/b>."}, {"t": "match", "q": "Aukaspurning: paraðu saman landið og höfuðborgina.", "pairs": [["Færeyjar", "Þórshöfn"], ["Grænland", "Nuuk"], ["Álandseyjar", "Maríuhöfn"]], "why": ""}], "mundu": ["Á gátlistanum: öll Norðurlöndin og höfuðborgir þeirra.", "Ísland – Reykjavík · Noregur – Osló · Svíþjóð – Stokkhólmur · Danmörk – Kaupmannahöfn · Finnland – Helsinki.", "Aukalega: Færeyjar – Þórshöfn · Grænland – Nuuk · Álandseyjar – Maríuhöfn."]}, {"title": "Fánarnir", "pages": "", "color": "#c8102e", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/12/", "items": [{"t": "mc", "q": "Hvaða land á þennan fána?<svg class=\"pic\" viewBox=\"0 0 220 160\" role=\"img\" aria-label=\"Fáni\"><rect width=\"220\" height=\"160\" fill=\"#02529C\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"60\" y=\"0\" width=\"40\" height=\"160\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"60\" width=\"220\" height=\"40\" fill=\"#FFFFFF\"/><rect x=\"70\" y=\"0\" width=\"20\" height=\"160\" fill=\"#DC1E35\"/><rect x=\"0\" y=\"70\" width=\"220\" height=\"20\" fill=\"#DC1E35\"/><\/svg>", "a": "Ísland", "opts": ["Ísland", "Noregur", "Svíþjóð", "Danmörk"], "why": "Fáni Ísland: blár með hvítum krossi og rauðum krossi inni í honum."}, {"t": "mc", "q": "Hvaða land á þennan fána?<svg class=\"pic\" viewBox=\"0 0 220 160\" role=\"img\" aria-label=\"Fáni\"><rect width=\"220\" height=\"160\" fill=\"#BA0C2F\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"60\" y=\"0\" width=\"40\" height=\"160\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"60\" width=\"220\" height=\"40\" fill=\"#FFFFFF\"/><rect x=\"70\" y=\"0\" width=\"20\" height=\"160\" fill=\"#00205B\"/><rect x=\"0\" y=\"70\" width=\"220\" height=\"20\" fill=\"#00205B\"/><\/svg>", "a": "Noregur", "opts": ["Noregur", "Ísland", "Svíþjóð", "Danmörk"], "why": "Fáni Noregur: rauður með hvítum krossi og bláum krossi inni í honum."}, {"t": "mc", "q": "Hvaða land á þennan fána?<svg class=\"pic\" viewBox=\"0 0 220 160\" role=\"img\" aria-label=\"Fáni\"><rect width=\"220\" height=\"160\" fill=\"#006AA7\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"65\" y=\"0\" width=\"30\" height=\"160\" fill=\"#FECC00\"/><rect x=\"0\" y=\"65\" width=\"220\" height=\"30\" fill=\"#FECC00\"/><\/svg>", "a": "Svíþjóð", "opts": ["Svíþjóð", "Ísland", "Noregur", "Danmörk"], "why": "Fáni Svíþjóð: blár með gulum krossi."}, {"t": "mc", "q": "Hvaða land á þennan fána?<svg class=\"pic\" viewBox=\"0 0 220 160\" role=\"img\" aria-label=\"Fáni\"><rect width=\"220\" height=\"160\" fill=\"#FFFFFF\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"65\" y=\"0\" width=\"30\" height=\"160\" fill=\"#003580\"/><rect x=\"0\" y=\"65\" width=\"220\" height=\"30\" fill=\"#003580\"/><\/svg>", "a": "Finnland", "opts": ["Finnland", "Ísland", "Noregur", "Svíþjóð"], "why": "Fáni Finnland: hvítur með bláum krossi."}, {"t": "mc", "q": "Hvaða land á þennan fána?<svg class=\"pic\" viewBox=\"0 0 220 160\" role=\"img\" aria-label=\"Fáni\"><rect width=\"220\" height=\"160\" fill=\"#C8102E\" stroke=\"#888\" stroke-width=\"2\"/><rect x=\"65\" y=\"0\" width=\"30\" height=\"160\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"65\" width=\"220\" height=\"30\" fill=\"#FFFFFF\"/><\/svg>", "a": "Danmörk", "opts": ["Danmörk", "Ísland", "Noregur", "Svíþjóð"], "why": "Fáni Danmörk: rauður með hvítum krossi."}, {"t": "mc", "q": "Hvað eiga allir fánar Norðurlandanna sameiginlegt?", "a": "Kross", "opts": ["Kross", "Stjarna", "Sól", "Þrjár rendur"], "why": "Allir fánar Norðurlandanna eru með kross. Hann liggur ekki í miðjunni heldur er lóðrétti armurinn nær stönginni."}], "mundu": ["Þú átt að geta teiknað og litað alla fánana.", "Allir eru með kross. Ísland: blár með hvítum og rauðum krossi. Noregur: rauður með hvítum og bláum krossi.", "Svíþjóð: blár með gulum krossi. Danmörk: rauður með hvítum krossi. Finnland: hvítur með bláum krossi."]}, {"title": "Hugtökin", "pages": "11–29", "color": "#7b4fd6", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/13/", "items": [{"t": "mc", "q": "Hvað er <b>landamæri<\/b>?", "a": "Línan þar sem eitt land endar og næsta land byrjar", "opts": ["Línan þar sem eitt land endar og næsta land byrjar", "Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi", "Mikill munur á hita sumars og vetrar og dags og nætur", "Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt"], "why": "<b>landamæri<\/b>: Línan þar sem eitt land endar og næsta land byrjar.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/31/", "linkText": "bls. 29"}, {"t": "mc", "q": "Hvað er <b>auðlind<\/b>?", "a": "Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti", "opts": ["Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti", "Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt", "Línan þar sem eitt land endar og næsta land byrjar", "Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum"], "why": "<b>auðlind<\/b>: Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/21/", "linkText": "bls. 19"}, {"t": "mc", "q": "Hvað er <b>landshættir<\/b>?", "a": "Hvernig landið er í laginu, til dæmis fjöll, láglendi, vötn, skógar og eyjar", "opts": ["Hvernig landið er í laginu, til dæmis fjöll, láglendi, vötn, skógar og eyjar", "Mikill munur á hita sumars og vetrar og dags og nætur", "Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum", "Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt"], "why": "<b>landshættir<\/b>: Hvernig landið er í laginu, til dæmis fjöll, láglendi, vötn, skógar og eyjar.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/13/", "linkText": "bls. 11"}, {"t": "mc", "q": "Hvað er <b>þingbundin konungsstjórn<\/b>?", "a": "Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi", "opts": ["Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi", "Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti", "Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum", "Mikill munur á hita sumars og vetrar og dags og nætur"], "why": "<b>þingbundin konungsstjórn<\/b>: Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/26/", "linkText": "bls. 24"}, {"t": "mc", "q": "Hvað er <b>lýðveldi<\/b>?", "a": "Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum", "opts": ["Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum", "Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi", "Línan þar sem eitt land endar og næsta land byrjar", "Mikill munur á hita sumars og vetrar og dags og nætur"], "why": "<b>lýðveldi<\/b>: Stjórnarfar þar sem þjóðhöfðinginn er kosinn í kosningum.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/26/", "linkText": "bls. 24"}, {"t": "mc", "q": "Hvað er <b>meginlandsloftslag<\/b>?", "a": "Mikill munur á hita sumars og vetrar og dags og nætur", "opts": ["Mikill munur á hita sumars og vetrar og dags og nætur", "Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti", "Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt", "Hlýr hafstraumur sem á upptök í Karíbahafi"], "why": "<b>meginlandsloftslag<\/b>: Mikill munur á hita sumars og vetrar og dags og nætur.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/18/", "linkText": "bls. 16"}, {"t": "mc", "q": "Hvað er <b>úthafsloftslag<\/b>?", "a": "Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt", "opts": ["Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt", "Mikill munur á hita sumars og vetrar og dags og nætur", "Eitthvað í náttúrunni sem fólk getur nýtt sér, til dæmis fiskur, olía, skógur, vatnsafl og jarðhiti", "Stjórnarfar þar sem konungur eða drottning erfir völdin og er þjóðhöfðingi"], "why": "<b>úthafsloftslag<\/b>: Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/18/", "linkText": "bls. 16"}, {"t": "mc", "q": "Hvað er <b>Golfstraumurinn<\/b>?", "a": "Hlýr hafstraumur sem á upptök í Karíbahafi", "opts": ["Hlýr hafstraumur sem á upptök í Karíbahafi", "Línan þar sem eitt land endar og næsta land byrjar", "Mikill munur á hita sumars og vetrar og dags og nætur", "Sumur eru svöl en vetur mildir, úrkoma mikil og veðurfar óstöðugt"], "why": "<b>Golfstraumurinn<\/b>: Hlýr hafstraumur sem á upptök í Karíbahafi.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/18/", "linkText": "bls. 16"}], "mundu": ["Átta hugtök á gátlistanum: landamæri (bls. 29), auðlind (19), landshættir (11), þingbundin konungsstjórn og lýðveldi (24), meginlandsloftslag og úthafsloftslag (16) og Golfstraumurinn (16).", "Bleiku kassarnir í bókinni skýra hugtökin. Lestu þá vel."]}, {"title": "Úr bókinni", "pages": "11–31", "color": "#2e9e5b", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/13/", "items": [{"t": "sort", "q": "Hvaða stjórnarfar er í löndunum?", "bins": ["Lýðveldi", "Þingbundin konungsstjórn"], "items": [["Finnland", 0], ["Ísland", 0], ["Svíþjóð", 1], ["Noregur", 1], ["Danmörk", 1]], "why": "Finnland og Ísland eru lýðveldi. Svíþjóð, Noregur og Danmörk eru með þingbundna konungsstjórn.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/26/", "linkText": "bls. 24"}, {"t": "sort", "q": "Hvort loftslagið er verið að lýsa?", "bins": ["Meginlandsloftslag", "Úthafsloftslag"], "items": [["Mikill munur á sumri og vetri", 0], ["Mikill munur á degi og nóttu", 0], ["Svöl sumur", 1], ["Mildir vetur", 1], ["Mikil úrkoma", 1], ["Óstöðugt veðurfar", 1]], "why": "Meginlandsloftslag: mikill munur á hita. Úthafsloftslag: svöl sumur, mildir vetur, mikil úrkoma og óstöðugt veður.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/18/", "linkText": "bls. 16"}, {"t": "mc", "q": "Hvar á Golfstraumurinn upptök?", "a": "Í Karíbahafi", "opts": ["Í Karíbahafi", "Í Norðursjó", "Við Grænland", "Í Eystrasalti"], "why": "Golfstraumurinn er hlýr hafstraumur sem á upptök í Karíbahafi.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/18/", "linkText": "bls. 16"}, {"t": "mc", "q": "Hvaða áhrif hefur Golfstraumurinn á Ísland, Færeyjar og Noreg?", "a": "Hann hlýjar loftslaginu", "opts": ["Hann hlýjar loftslaginu", "Hann kælir loftslagið", "Hann gerir landið þurrara", "Hann býr til jökla"], "why": "Golfstraumurinn hækkar hitann á Íslandi, í Færeyjum og í Noregi.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/18/", "linkText": "bls. 16"}, {"t": "mc", "q": "Hvaða land á <b>ekki<\/b> landamæri að Noregi?", "a": "Danmörk", "opts": ["Danmörk", "Rússland", "Finnland", "Svíþjóð"], "why": "Noregur á landamæri að Rússlandi, Finnlandi og Svíþjóð. Danmörk er hinum megin við sjó.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/31/", "linkText": "bls. 29"}, {"t": "mc", "q": "Hvar er að finna miklar olíu- og gaslindir?", "a": "Úti fyrir ströndum Danmerkur og Noregs", "opts": ["Úti fyrir ströndum Danmerkur og Noregs", "Í Finnlandi", "Á Íslandi", "Á Álandseyjum"], "why": "Olía og gas eru úti fyrir ströndum Danmerkur og Noregs.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/21/", "linkText": "bls. 19"}, {"t": "mc", "q": "Hvað var á Norðurlöndunum undir lok síðustu ísaldar?", "a": "Þykkur jökull yfir öllum löndunum", "opts": ["Þykkur jökull yfir öllum löndunum", "Hitabeltisskógur", "Eyðimörk", "Ekkert nema sjór"], "why": "Undir lok síðustu ísaldar voru öll Norðurlöndin þakin þykkum jökli.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/13/", "linkText": "bls. 11"}, {"t": "mc", "q": "Hver er höfuðborg Noregs?", "a": "Osló", "opts": ["Osló", "Bergen", "Stokkhólmur", "Helsinki"], "why": "Höfuðborg Noregs heitir Osló.", "link": "https://vefir.mms.is/flettibaekur/namsefni/nordurlond/33/", "linkText": "bls. 31"}], "mundu": ["Lýðveldi: Finnland og Ísland. Þingbundin konungsstjórn: Svíþjóð, Noregur og Danmörk.", "Golfstraumurinn kemur úr Karíbahafi og hlýjar Íslandi, Færeyjum og Noregi.", "Noregur á landamæri að Rússlandi, Finnlandi og Svíþjóð."]}]};
+const $ = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const HINTS = { mc: "Pikkaðu á rétta svarið", tf: "Rétt eða rangt?", label: "Orð → númer á myndinni",
+  match: "Pikkaðu á eitt í hvorum dálki", sort: "Pikkaðu á orð, svo á körfu", order: "Pikkaðu í réttri röð", type: "Skrifaðu svarið",
+  frac: "Skrifaðu almennt brot", num: "Skrifaðu töluna" };
+const tasks = [];  // {el, sec, state: null|'ok'|'meh', reset}
+
+function flash(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), 700); }
+
+function feedback(box, it, clean) {
+  const fb = box.querySelector('.fb');
+  fb.className = 'fb show yes';
+  fb.innerHTML = (clean ? '<b>Vel gert!</b> ' : '<b>Komið!</b> ') + (it.why || '') +
+    (it.link ? ` <a href="${it.link}" target="_blank" rel="noopener">Skoða í bókinni (${it.linkText})</a>` : '');
+}
+function tryAgain(box, msg) { const fb = box.querySelector('.fb'); fb.className = 'fb show try'; fb.innerHTML = msg; }
+
+function finish(t, clean) {
+  t.state = clean ? 'ok' : 'meh';
+  t.el.classList.add(clean ? 'ok' : 'meh');
+  feedback(t.el, t.it, clean);
+  update();
+}
+
+function build(t) {
+  const it = t.it, box = t.el;
+  box.className = 'task'; box.innerHTML = '';
+  box.append($('div', 't-head', `<span>Verkefni ${t.no}</span><span class="hint">${HINTS[it.t]}</span>`));
+  box.append($('div', 'q', it.q));
+  const body = $('div'); box.append(body); box.append($('div', 'fb'));
+  let miss = 0;
+  const done = () => finish(t, miss === 0);
+
+  if (it.t === 'mc' || it.t === 'tf') {
+    const opts = it.t === 'tf' ? [['Rétt', true], ['Rangt', false]] : shuffle(it.opts).map(o => [o, o]);
+    const wrap = $('div', it.t === 'tf' ? 'tf' : 'opts' + (opts.length === 4 ? ' two' : ''));
+    const btns = opts.map(([txt, val]) => {
+      const b = $('button', 'opt', txt);
+      b.onclick = () => {
+        if (t.state) return;
+        if (val === it.a) {
+          b.classList.add('good'); btns.forEach(x => x !== b && x.classList.add('gone')); done();
+        } else {
+          miss++; b.classList.add('bad', 'gone');
+          if (it.t === 'tf' || miss >= 2) {
+            btns.forEach(x => { if (x.dataset.v === String(it.a)) x.classList.add('good'); else x.classList.add('gone'); });
+            done();
+          } else tryAgain(box, 'Ekki alveg – reyndu aftur!');
+        }
+      };
+      b.dataset.v = String(val); wrap.append(b); return b;
+    });
+    body.append(wrap);
+  }
+
+  if (it.t === 'label') {
+    const fig = $('div', 'figure', it.svg); body.append(fig);
+    const bank = $('div', 'bank'); const slots = $('div', 'slots');
+    let chip = null, slot = null; const left = new Set(it.slots.map((_, i) => i));
+    const tries = it.slots.map(() => 0);
+    const chips = shuffle(it.slots.concat(it.extra)).map(w => {
+      const c = $('button', 'chip', w); c.dataset.w = w;
+      c.onclick = () => { if (c.classList.contains('gone')) return;
+        if (slot !== null) return attempt(c, slot);
+        chips.forEach(x => x.classList.remove('picked')); chip = c; c.classList.add('picked'); };
+      bank.append(c); return c; });
+    const sbtn = it.slots.map((w, i) => {
+      const s = $('button', 'slot', `<span class="n">${i + 1}</span><span class="w">…</span>`);
+      s.onclick = () => pick(i); slots.append(s); return s; });
+    fig.querySelectorAll('.mk').forEach(g => g.addEventListener('click', () => pick(+g.dataset.n - 1)));
+    const mk = i => fig.querySelector(`.mk[data-n="${i + 1}"]`);
+    function pick(i) {
+      if (!left.has(i)) return;
+      if (chip) return attempt(chip, i);
+      sbtn.forEach(x => x.classList.remove('picked')); fig.querySelectorAll('.mk').forEach(g => g.classList.remove('on'));
+      slot = i; sbtn[i].classList.add('picked'); mk(i).classList.add('on');
+    }
+    function attempt(c, i) {
+      sbtn.forEach(x => x.classList.remove('picked')); fig.querySelectorAll('.mk').forEach(g => g.classList.remove('on'));
+      chips.forEach(x => x.classList.remove('picked')); chip = null; slot = null;
+      if (c.dataset.w === it.slots[i]) {
+        left.delete(i); c.classList.add('gone'); sbtn[i].classList.add('good');
+        sbtn[i].querySelector('.w').textContent = it.slots[i]; mk(i).classList.add('ok');
+        box.querySelector('.fb').className = 'fb';
+        if (!left.size) done();
+      } else {
+        miss++; tries[i]++; flash(sbtn[i], 'bad'); flash(c, 'bad');
+        mk(i).classList.add('no'); setTimeout(() => mk(i).classList.remove('no'), 600);
+        if (tries[i] >= 2) {
+          const right = chips.find(x => x.dataset.w === it.slots[i] && !x.classList.contains('gone'));
+          if (right) flash(right, 'pulse');
+          tryAgain(box, `Vísbending: rétta orðið fyrir númer ${i + 1} blikkar.`);
+        } else tryAgain(box, 'Ekki alveg – reyndu annað orð!');
+      }
+    }
+    body.append(bank, slots);
+  }
+
+  if (it.t === 'match') {
+    const m = $('div', 'match'), L = $('div', 'col'), R = $('div', 'col');
+    let a = null, b = null, left = it.pairs.length;
+    const mk = (txt, key, side) => { const x = $('button', 'side', txt); x.dataset.k = key;
+      x.onclick = () => { if (x.classList.contains('good')) return;
+        const cur = side === 'L' ? a : b; if (cur) cur.classList.remove('picked');
+        if (side === 'L') a = x; else b = x; x.classList.add('picked'); check(); }; return x; };
+    shuffle(it.pairs.map((p, i) => [p[0], i])).forEach(([t0, i]) => L.append(mk(t0, i, 'L')));
+    shuffle(it.pairs.map((p, i) => [p[1], i])).forEach(([t1, i]) => R.append(mk(t1, i, 'R')));
+    function check() {
+      if (!a || !b) return;
+      const x = a, y = b; a = b = null; x.classList.remove('picked'); y.classList.remove('picked');
+      if (x.dataset.k === y.dataset.k) { x.classList.add('good'); y.classList.add('good'); box.querySelector('.fb').className = 'fb'; if (!--left) done(); }
+      else { miss++; flash(x, 'bad'); flash(y, 'bad'); tryAgain(box, 'Þetta passar ekki saman – reyndu aftur!'); }
+    }
+    m.append(L, R); body.append(m);
+  }
+
+  if (it.t === 'sort') {
+    const bank = $('div', 'bank'), bins = $('div', 'bins');
+    let chip = null, left = it.items.length;
+    const chips = shuffle(it.items).map(([w, k]) => { const c = $('button', 'chip', w); c.dataset.k = k;
+      c.onclick = () => { if (c.classList.contains('gone')) return; chips.forEach(x => x.classList.remove('picked')); chip = c; c.classList.add('picked'); };
+      bank.append(c); return c; });
+    it.bins.forEach((name, k) => { const bn = $('div', 'bin', `<h4>${name}</h4><div class="in"></div>`);
+      bn.onclick = () => { if (!chip) { tryAgain(box, 'Pikkaðu fyrst á orð, svo á körfuna.'); return; }
+        const c = chip; chip = null; c.classList.remove('picked');
+        if (+c.dataset.k === k) { c.classList.add('gone'); c.style.display = 'none';
+          bn.querySelector('.in').append($('span', '', c.textContent)); box.querySelector('.fb').className = 'fb'; if (!--left) done(); }
+        else { miss++; flash(c, 'bad'); flash(bn, 'bad'); tryAgain(box, 'Ekki þessi karfa – reyndu hina!'); } };
+      bins.append(bn); });
+    body.append(bank, bins);
+  }
+
+  if (it.t === 'order') {
+    const seq = $('ol', 'seq'), bank = $('div', 'bank'); let next = 0;
+    const lis = it.steps.map(() => { const li = $('li', '', '…'); seq.append(li); return li; });
+    shuffle(it.steps).forEach(w => { const c = $('button', 'chip', w);
+      c.onclick = () => { if (c.classList.contains('gone')) return;
+        if (w === it.steps[next]) { c.classList.add('gone'); c.style.display = 'none'; lis[next].textContent = w; lis[next].classList.add('good');
+          box.querySelector('.fb').className = 'fb'; if (++next === it.steps.length) done(); }
+        else { miss++; flash(c, 'bad'); tryAgain(box, `Ekki alveg – hvað kemur nr. ${next + 1}?`); } };
+      bank.append(c); });
+    body.append(seq, bank);
+  }
+
+  if (it.t === 'type') {
+    // Misses reveal the answer step by step, but he always has to type it himself to finish.
+    const row = $('div', 'typ'), inp = $('input'), go = $('button', 'opt go', 'Athuga'), clue = $('div', 'clue');
+    inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false;
+    inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off');
+    row.append(inp, go); body.append(row, clue);
+    const norm = s => s.toLowerCase().replace(/[‐-—]/g, '-').replace(/\s*-\s*/g, '-')
+      .replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+    const ok = it.a.map(norm), main = it.a[0];
+    const close = (x, y) => { if (Math.abs(x.length - y.length) > 1) return false;
+      const d = Array.from({ length: x.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= y.length; j++) d[0][j] = j;
+      for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++)
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+      return d[x.length][y.length] <= 1; };
+    const letters = [...main].filter(c => /[a-z]/i.test(c)).length;
+    const mask = k => { let n = 0; return [...main].map(c => c === ' ' ? ' ' : !/[a-z]/i.test(c) ? c : (n++ < k ? c : '_')).join(' '); };
+    function check() {
+      if (t.state) return;
+      const v = norm(inp.value);
+      if (!v) return;
+      if (ok.includes(v)) { inp.value = main; inp.disabled = true; inp.classList.add('good'); go.classList.add('gone'); clue.textContent = ''; done(); return; }
+      miss++; flash(inp, 'bad');
+      const near = ok.some(o => close(v, o)) ? 'Næstum því – athugaðu stafsetninguna! ' : 'Ekki alveg. ';
+      if (miss === 1) { clue.textContent = mask(1); tryAgain(box, `${near}Vísbending: byrjar á <b>${main[0]}</b> og er ${letters} stafir.`); }
+      else if (miss === 2) { clue.textContent = mask(Math.ceil(letters / 2)); tryAgain(box, `${near}Hér er helmingurinn af stöfunum.`); }
+      else { clue.textContent = mask(letters); tryAgain(box, 'Svona er það skrifað. Skrifaðu það núna sjálfur.'); }
+      inp.select();
+    }
+    go.onclick = check;
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+  }
+
+  if (it.t === 'frac' || it.t === 'num') {
+    // frac: any equivalent fraction counts (6/12 = 1/2), as in the book's answers. Misses give
+    // it.hint, then the denominator, then the whole answer, which he still has to type.
+    const row = $('div', 'fr'), go = $('button', 'opt go', 'Athuga'), clue = $('div', 'clue');
+    const box2 = () => { const i = $('input'); i.type = 'text'; i.inputMode = 'numeric'; i.autocomplete = 'off'; return i; };
+    const top = box2(), bot = it.t === 'frac' ? box2() : null;
+    if (bot) { const st = $('span', 'stack'); st.append(top, $('i'), bot); row.append(st); }
+    else { top.classList.add('wide'); row.append(top); if (it.unit) row.append($('span', '', it.unit)); }
+    row.append(go); body.append(row, clue);
+    const n = s => s.value.trim() === '' ? NaN : Number(s.value.trim().replace(',', '.'));
+    const show = it.t === 'frac' ? `${it.a[0]}/${it.a[1]}` : String(it.a);
+    function check() {
+      if (t.state) return;
+      const x = n(top), y = bot ? n(bot) : 1;
+      if (isNaN(x) || isNaN(y)) return;
+      const right = bot ? (y > 0 && x * it.a[1] === y * it.a[0]) : x === it.a;
+      if (right) { [top, bot].forEach(i => i && (i.disabled = true, i.classList.add('good'))); go.classList.add('gone'); clue.textContent = ''; done(); return; }
+      miss++; flash(row, 'bad');
+      if (miss === 1) tryAgain(box, 'Ekki alveg. ' + (it.hint || ''));
+      else if (miss === 2 && bot) tryAgain(box, `Vísbending: neðri talan (allir möguleikarnir) er <b>${it.a[1]}</b>.`);
+      else { clue.textContent = show; tryAgain(box, 'Svona er svarið. Skrifaðu það núna sjálfur.'); }
+    }
+    go.onclick = check;
+    [top, bot].forEach(i => i && (i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } }));
+  }
+}
+
+function update() {
+  const n = tasks.length, d = tasks.filter(t => t.state).length, s = tasks.filter(t => t.state === 'ok').length;
+  document.getElementById('prog').textContent = `${d} / ${n}`;
+  document.getElementById('stars').textContent = s;
+  document.getElementById('barfill').style.width = (100 * d / n) + '%';
+  DATA.sections.forEach((sec, i) => { const all = tasks.filter(t => t.sec === i);
+    document.getElementById('nav-' + i).classList.toggle('done', all.every(t => t.state)); });
+  const end = document.getElementById('end');
+  if (d < n) { end.innerHTML = `<div>Þú ert búinn með <b>${d}</b> af <b>${n}</b> verkefnum.</div>`; return; }
+  const hard = tasks.filter(t => t.state === 'meh').length;
+  const star = s % 10 === 1 && s % 100 !== 11 ? 'stjarna' : 'stjörnur';
+  const msg = hard === 1 ? 'Eitt verkefni var erfitt. Æfðu það aftur þangað til þú færð stjörnu fyrir það.'
+    : hard ? `${hard} verkefni voru erfið. Æfðu þau aftur þangað til þú færð stjörnu fyrir þau öll.` : 'Fullkomið – þú kannt þetta!';
+  end.innerHTML = `<div class="big">Búið! ${s} ${star} af ${n}</div><p>${msg}</p>`;
+  if (hard) { const b = $('button', '', 'Æfa erfiðu verkefnin aftur'); b.onclick = () => redo(t => t.state === 'meh'); end.append(b); }
+  const all = $('button', 'alt', 'Byrja upp á nýtt'); all.onclick = () => redo(() => true); end.append(all);
+}
+
+function redo(which) {
+  const list = tasks.filter(which);
+  list.forEach(t => { t.state = null; build(t); });
+  update();
+  if (list[0]) list[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+(function init() {
+  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  let no = 0;
+  DATA.sections.forEach((sec, i) => {
+    const s = $('section', 'sec'); s.id = 'k' + i;
+    s.append($('div', 'sec-head', `<h2>${i + 1}. ${sec.title}</h2><span class="pg"><a href="${sec.link}" target="_blank" rel="noopener">bls. ${sec.pages}</a></span>`));
+    s.lastChild.style.background = sec.color;
+    s.append($('div', 'mundu', '<h3>Mundu!</h3><ul>' + sec.mundu.map(m => `<li>${m}</li>`).join('') + '</ul>'));
+    sec.items.forEach(it => { const el = $('div'); s.append(el); const t = { it, el, sec: i, no: ++no, state: null }; tasks.push(t); build(t); });
+    app.append(s);
+    const a = $('a', '', sec.title); a.href = '#k' + i; a.id = 'nav-' + i; nav.append(a);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
